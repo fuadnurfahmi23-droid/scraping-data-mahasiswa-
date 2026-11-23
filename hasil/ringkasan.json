@@ -1,0 +1,90 @@
+{
+  "total": 1102,
+  "per_penyebab": [
+    {
+      "penyebab": "Belum diketahui / lainnya",
+      "jumlah": 351,
+      "persen": 31.851179673321234
+    },
+    {
+      "penyebab": "Dugaan bunuh diri",
+      "jumlah": 221,
+      "persen": 20.054446460980035
+    },
+    {
+      "penyebab": "Kecelakaan lalu lintas",
+      "jumlah": 217,
+      "persen": 19.691470054446462
+    },
+    {
+      "penyebab": "Tenggelam / hanyut",
+      "jumlah": 98,
+      "persen": 8.892921960072595
+    },
+    {
+      "penyebab": "Kegiatan kampus (diksar, ospek, KKN, UKM)",
+      "jumlah": 75,
+      "persen": 6.805807622504537
+    },
+    {
+      "penyebab": "Kekerasan / penganiayaan",
+      "jumlah": 69,
+      "persen": 6.261343012704174
+    },
+    {
+      "penyebab": "Alam (pendakian, longsor, banjir, dll.)",
+      "jumlah": 29,
+      "persen": 2.6315789473684212
+    },
+    {
+      "penyebab": "Kebakaran, keracunan, listrik \u0026 kecelakaan lain",
+      "jumlah": 22,
+      "persen": 1.9963702359346642
+    },
+    {
+      "penyebab": "Sakit / masalah kesehatan",
+      "jumlah": 20,
+      "persen": 1.8148820326678765
+    }
+  ],
+  "per_tahun": [
+    {
+      "Key": 2023,
+      "Count": 264
+    },
+    {
+      "Key": 2024,
+      "Count": 228
+    },
+    {
+      "Key": 2025,
+      "Count": 246
+    },
+    {
+      "Key": 2026,
+      "Count": 364
+    }
+  ],
+  "sumber_teratas": [
+    {
+      "Key": "detikcom",
+      "Count": 260
+    },
+    {
+      "Key": "detikNews",
+      "Count": 122
+    },
+    {
+      "Key": "Kompas.com",
+      "Count": 85
+    },
+    {
+      "Key": "CNN Indonesia",
+      "Count": 46
+    },
+    {
+      "Key": "kumparan",
+      "Count": 34
+    }
+  ]
+}
