@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -27,7 +28,7 @@ func sehat(nama string) Prodi {
 
 func TestServerEndpoints(t *testing.T) {
 	ranked := analysis.Analyze(analysis.Scope{}, analysis.DefaultIndicators)([]Prodi{sehat("<script>alert(1)</script>")})
-	srv := httptest.NewServer(web.NewServer(ranked, report.BuildRingkasan(ranked)))
+	srv := httptest.NewServer(web.NewServer(ranked, report.BuildRingkasan(ranked), nil))
 	defer srv.Close()
 
 	get := func(path string) (*http.Response, string) {
@@ -74,6 +75,89 @@ func TestServerEndpoints(t *testing.T) {
 	post.Body.Close()
 	if post.StatusCode != http.StatusMethodNotAllowed {
 		t.Errorf("POST harus 405, dapat %d", post.StatusCode)
+	}
+}
+
+func TestBrowserScrapeUpdatesData(t *testing.T) {
+	initial := analysis.Analyze(analysis.Scope{}, analysis.DefaultIndicators)([]Prodi{sehat("Informatika")})
+	updated := analysis.Analyze(analysis.Scope{}, analysis.DefaultIndicators)([]Prodi{sehat("Akuntansi")})
+	requestReceived := make(chan web.ScrapeRequest, 1)
+	srv := httptest.NewServer(web.NewServer(initial, report.BuildRingkasan(initial),
+		func(_ context.Context, options web.ScrapeRequest) ([]Prodi, report.Ringkasan, error) {
+			requestReceived <- options
+			return updated, report.BuildRingkasan(updated), nil
+		}))
+	defer srv.Close()
+
+	body := `{"provinsi":"","jenjang":"","prodi":"akuntansi,pertanian"}`
+	req, err := http.NewRequest(http.MethodPost, srv.URL+"/api/scrape", strings.NewReader(body))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		b, _ := io.ReadAll(resp.Body)
+		t.Fatalf("POST /api/scrape gagal: %d %s", resp.StatusCode, b)
+	}
+	var result struct {
+		JumlahProdi int `json:"jumlah_prodi"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil || result.JumlahProdi != 1 {
+		t.Fatalf("respons scraping salah: %+v %v", result, err)
+	}
+	if options := <-requestReceived; options.Provinsi != "" || options.Jenjang != "" || options.Prodi != "akuntansi,pertanian" {
+		t.Errorf("cakupan scraping salah: %+v", options)
+	}
+
+	resp, err = http.Get(srv.URL + "/api/prodi")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var got []Prodi
+	if err := json.NewDecoder(resp.Body).Decode(&got); err != nil || len(got) != 1 || got[0].Nama != "Akuntansi" {
+		t.Fatalf("API tidak memuat hasil terbaru: %+v %v", got, err)
+	}
+}
+
+func TestBrowserScrapeGuards(t *testing.T) {
+	called := false
+	handler := web.NewServer(nil, report.Ringkasan{}, func(context.Context, web.ScrapeRequest) ([]Prodi, report.Ringkasan, error) {
+		called = true
+		return nil, report.Ringkasan{}, nil
+	})
+	tests := []struct {
+		name       string
+		method     string
+		remoteAddr string
+		content    string
+		body       string
+		wantStatus int
+	}{
+		{"method", http.MethodGet, "127.0.0.1:1234", "application/json", `{}`, http.StatusMethodNotAllowed},
+		{"remote", http.MethodPost, "192.0.2.1:1234", "application/json", `{}`, http.StatusForbidden},
+		{"content-type", http.MethodPost, "127.0.0.1:1234", "text/plain", `{}`, http.StatusUnsupportedMediaType},
+		{"invalid-json", http.MethodPost, "127.0.0.1:1234", "application/json", `{"unknown":true}`, http.StatusBadRequest},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			req := httptest.NewRequest(tt.method, "/api/scrape", strings.NewReader(tt.body))
+			req.RemoteAddr = tt.remoteAddr
+			req.Header.Set("Content-Type", tt.content)
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			if rec.Code != tt.wantStatus {
+				t.Errorf("status = %d, want %d", rec.Code, tt.wantStatus)
+			}
+		})
+	}
+	if called {
+		t.Error("scraping tidak boleh berjalan untuk request yang ditolak")
 	}
 }
 

@@ -75,13 +75,15 @@ func parseFlags(args []string) (Config, error) {
 	if cfg.Delay < 700*time.Millisecond {
 		return cfg, fmt.Errorf("-delay minimal 700ms supaya sopan ke server (diberi %v)", cfg.Delay)
 	}
-	cfg.Scope.Keywords = fp.Filter(fp.Map(strings.Split(prodis, ","), strings.TrimSpace),
-		func(s string) bool { return s != "" })
+	cfg.Scope.Keywords = parseKeywords(prodis)
 	cfg.BaseURL = strings.TrimRight(cfg.BaseURL, "/")
 	return cfg, nil
 }
 
-// Main runs the CLI and returns the process exit code.
+func parseKeywords(value string) []string {
+	return fp.Filter(fp.Map(strings.Split(value, ","), strings.TrimSpace), func(s string) bool { return s != "" })
+}
+
 func Main(args []string) int {
 	cfg, err := parseFlags(args)
 	if errors.Is(err, flag.ErrHelp) {
@@ -98,23 +100,64 @@ func Main(args []string) int {
 	return 0
 }
 
-// run adalah "cangkang" yang kotor: di sinilah efek samping dikendalikan.
 func run(cfg Config) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
-	// 1) Ambil data mentah (jaringan ATAU berkas).
 	raw, err := collect(ctx, cfg)
 	if err != nil {
 		return err
 	}
 
-	// 2) Inti yang MURNI.
+	ranked, ring := analyze(cfg, raw)
+	fmt.Println(report.RenderRingkasan(ring))
+	if err := writeReports(cfg, ranked, ring); err != nil {
+		return err
+	}
+
+	if cfg.Serve == "" {
+		return nil
+	}
+	scrape := func(ctx context.Context, options web.ScrapeRequest) ([]model.Prodi, report.Ringkasan, error) {
+		webCfg := cfg
+		webCfg.Scope = analysis.Scope{
+			Provinsi: options.Provinsi,
+			Jenjang:  options.Jenjang,
+			Keywords: parseKeywords(options.Prodi),
+		}
+		webCfg.LoadPath = ""
+		webCfg.UpdateAk = false
+
+		raw, err := collect(ctx, webCfg)
+		if err != nil {
+			return nil, report.Ringkasan{}, err
+		}
+		return analyzeAndWrite(webCfg, raw)
+	}
+	srv := &http.Server{Addr: cfg.Serve, Handler: web.NewServer(ranked, ring, scrape), ReadHeaderTimeout: 10 * time.Second}
+	go func() { <-ctx.Done(); _ = srv.Shutdown(context.Background()) }()
+	fmt.Printf("\nWeb: http://%s  (Ctrl+C untuk berhenti)\n", cfg.Serve)
+	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
+
+func analyzeAndWrite(cfg Config, raw []model.Prodi) ([]model.Prodi, report.Ringkasan, error) {
+	ranked, ring := analyze(cfg, raw)
+	if err := writeReports(cfg, ranked, ring); err != nil {
+		return nil, report.Ringkasan{}, err
+	}
+	return ranked, ring, nil
+}
+
+func analyze(cfg Config, raw []model.Prodi) ([]model.Prodi, report.Ringkasan) {
 	ranked := analysis.Analyze(cfg.Scope, analysis.DefaultIndicators)(raw)
 	ring := report.BuildRingkasan(ranked)
-	fmt.Println(report.RenderRingkasan(ring))
+	return ranked, ring
+}
 
-	// 3) Simpan.
+func writeReports(cfg Config, ranked []model.Prodi, ring report.Ringkasan) error {
 	files := []struct {
 		name  string
 		write func(string) error
@@ -122,23 +165,12 @@ func run(cfg Config) error {
 		{"prodi.csv", func(p string) error { return report.WriteCSV(p, ranked) }},
 		{"ringkasan.json", func(p string) error { return report.WriteJSON(p, ring) }},
 	}
-	for _, f := range files {
-		path := filepath.Join(cfg.OutDir, f.name)
-		if err := f.write(path); err != nil {
+	for _, file := range files {
+		path := filepath.Join(cfg.OutDir, file.name)
+		if err := file.write(path); err != nil {
 			return fmt.Errorf("gagal menulis %s: %w", path, err)
 		}
 		fmt.Println("  Tersimpan:", path)
-	}
-
-	// 4) Web (opsional).
-	if cfg.Serve == "" {
-		return nil
-	}
-	srv := &http.Server{Addr: cfg.Serve, Handler: web.NewServer(ranked, ring), ReadHeaderTimeout: 10 * time.Second}
-	go func() { <-ctx.Done(); _ = srv.Shutdown(context.Background()) }()
-	fmt.Printf("\nWeb: http://%s  (Ctrl+C untuk berhenti)\n", cfg.Serve)
-	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
-		return err
 	}
 	return nil
 }
@@ -182,7 +214,6 @@ func collect(ctx context.Context, cfg Config) ([]model.Prodi, error) {
 	found := len(fp.Filter(ps, func(p model.Prodi) bool { return p.Akreditasi != "" }))
 	fmt.Printf("Selesai: %d prodi, akreditasi ditemukan untuk %d.\n", len(ps), found)
 
-	// Simpan data mentah supaya bisa dianalisis ulang tanpa internet: go run . -load hasil/mentah.json
 	rawPath := filepath.Join(cfg.OutDir, "mentah.json")
 	if err := report.WriteJSON(rawPath, ps); err != nil {
 		return nil, fmt.Errorf("gagal menyimpan %s: %w", rawPath, err)

@@ -30,6 +30,14 @@ permintaan diberi jeda.
 Buka `http://127.0.0.1:8080` di browser. Server berjalan selama proses program
 aktif; tekan `Ctrl+C` di terminal untuk menghentikannya.
 
+Setelah website terbuka, form **Ambil data baru** dapat menjalankan scraping
+berikutnya dari browser. Isi provinsi, jenjang, dan kata kunci prodi; beberapa
+kata kunci dipisahkan dengan koma. Kolom kosong berarti tanpa filter, sehingga
+semua cakupan yang tersedia akan diambil. Hasilnya memperbarui tabel dan
+ringkasan di halaman, serta menulis ulang `mentah.json`, `prodi.csv`, dan
+`ringkasan.json` di folder `-out`. Scraping dari browser tetap memerlukan
+internet dan memakai pengaturan jeda serta retry yang sama.
+
 ### Jalankan dari data tersimpan (offline)
 
 Setelah scraping menghasilkan `mentah.json`, analisis dan website dapat
@@ -115,6 +123,7 @@ Selain halaman utama `/`, server menyediakan:
 |---|---|
 | `GET /api/prodi` | Daftar prodi lengkap, termasuk indikator dan skor. |
 | `GET /api/ringkasan` | Ringkasan jumlah prodi dan distribusi data. |
+| `POST /api/scrape` | Menjalankan scraping baru dengan JSON `{ "provinsi": "", "jenjang": "", "prodi": "" }`; hanya menerima koneksi lokal. |
 
 Contoh mengambil ringkasan saat server berjalan:
 

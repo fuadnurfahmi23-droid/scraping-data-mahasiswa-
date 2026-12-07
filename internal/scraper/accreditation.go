@@ -12,7 +12,6 @@ import (
 	"mahasiswa-scraper/internal/model"
 )
 
-// Akreditasi contains the BAN-PT fields used to match a program.
 type Akreditasi struct {
 	NamaPT, Prodi, Jenjang, Peringkat string
 	TahunSK                           int
@@ -20,7 +19,6 @@ type Akreditasi struct {
 
 var strataToJenjang = map[string]string{"D-I": "D1", "D-II": "D2", "D-III": "D3", "D-IV": "D4"}
 
-// ParseBANPT parses the BAN-PT directory response.
 func ParseBANPT(data []byte) fp.Result[[]Akreditasi] {
 	return fp.Try(func() ([]Akreditasi, error) {
 		var raw struct {
@@ -63,7 +61,6 @@ func matchKey(namaPT, prodi, jenjang string) string {
 	return alnum(namaPT) + "|" + alnum(prodi) + "|" + jenjang
 }
 
-// WithAkreditasi joins each program to its latest matching accreditation record.
 func WithAkreditasi(aks []Akreditasi) func(model.Prodi) model.Prodi {
 	latest := fp.Reduce(aks, map[string]Akreditasi{}, func(m map[string]Akreditasi, a Akreditasi) map[string]Akreditasi {
 		k := matchKey(a.NamaPT, a.Prodi, a.Jenjang)

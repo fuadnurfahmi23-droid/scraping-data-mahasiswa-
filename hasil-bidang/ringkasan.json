@@ -1,0 +1,1079 @@
+{
+  "jumlah_prodi": 1902,
+  "rata_rata_skor": 66.54447257142513,
+  "data_tidak_lengkap": 77,
+  "tahun_data": 2025,
+  "per_akreditasi": [
+    {
+      "Key": "Unggul",
+      "Count": 392
+    },
+    {
+      "Key": "Terakreditasi Unggul",
+      "Count": 9
+    },
+    {
+      "Key": "A",
+      "Count": 13
+    },
+    {
+      "Key": "Baik Sekali",
+      "Count": 468
+    },
+    {
+      "Key": "B",
+      "Count": 59
+    },
+    {
+      "Key": "Baik",
+      "Count": 455
+    },
+    {
+      "Key": "C",
+      "Count": 2
+    },
+    {
+      "Key": "Terakreditasi",
+      "Count": 76
+    },
+    {
+      "Key": "Terakreditasi Pertama",
+      "Count": 9
+    },
+    {
+      "Key": "Terakreditasi Sementara",
+      "Count": 17
+    },
+    {
+      "Key": "Tidak Terakreditasi",
+      "Count": 4
+    },
+    {
+      "Key": "Tidak ditemukan",
+      "Count": 398
+    }
+  ],
+  "per_predikat": [
+    {
+      "Key": "Unggul",
+      "Count": 257
+    },
+    {
+      "Key": "Baik Sekali",
+      "Count": 491
+    },
+    {
+      "Key": "Baik",
+      "Count": 838
+    },
+    {
+      "Key": "Kurang",
+      "Count": 243
+    },
+    {
+      "Key": "Data kosong",
+      "Count": 73
+    }
+  ],
+  "per_kelompok": [
+    {
+      "Key": "PTS",
+      "Count": 1226
+    },
+    {
+      "Key": "PTN",
+      "Count": 581
+    },
+    {
+      "Key": "PTA",
+      "Count": 75
+    },
+    {
+      "Key": "PTK",
+      "Count": 20
+    }
+  ],
+  "per_kabupaten": [
+    {
+      "Key": "Kota Medan",
+      "Count": 95
+    },
+    {
+      "Key": "Kota Surabaya",
+      "Count": 94
+    },
+    {
+      "Key": "Kota Makassar",
+      "Count": 72
+    },
+    {
+      "Key": "Kota Bandung",
+      "Count": 69
+    },
+    {
+      "Key": "Kab. Sleman",
+      "Count": 67
+    },
+    {
+      "Key": "Kota Malang",
+      "Count": 63
+    },
+    {
+      "Key": "Kota Semarang",
+      "Count": 60
+    },
+    {
+      "Key": "Kota Jakarta Pusat",
+      "Count": 52
+    },
+    {
+      "Key": "Kota Jakarta Selatan",
+      "Count": 52
+    },
+    {
+      "Key": "Kota Padang",
+      "Count": 43
+    },
+    {
+      "Key": "Kota Pekanbaru",
+      "Count": 36
+    },
+    {
+      "Key": "Kota Jakarta Timur",
+      "Count": 35
+    },
+    {
+      "Key": "Kota Jakarta Barat",
+      "Count": 35
+    },
+    {
+      "Key": "Kota Bandar Lampung",
+      "Count": 30
+    },
+    {
+      "Key": "Kab. Sumedang",
+      "Count": 29
+    },
+    {
+      "Key": "Kota Surakarta",
+      "Count": 28
+    },
+    {
+      "Key": "Kab. Bogor",
+      "Count": 25
+    },
+    {
+      "Key": "Kab. Badung",
+      "Count": 22
+    },
+    {
+      "Key": "Kota Banda Aceh",
+      "Count": 22
+    },
+    {
+      "Key": "Kota Mataram",
+      "Count": 22
+    },
+    {
+      "Key": "Kab. Banyumas",
+      "Count": 20
+    },
+    {
+      "Key": "Kota Ambon",
+      "Count": 20
+    },
+    {
+      "Key": "Kab. Jember",
+      "Count": 18
+    },
+    {
+      "Key": "Kota Banjarmasin",
+      "Count": 18
+    },
+    {
+      "Key": "Kota Denpasar",
+      "Count": 18
+    },
+    {
+      "Key": "Kota Palembang",
+      "Count": 18
+    },
+    {
+      "Key": "Kota Samarinda",
+      "Count": 18
+    },
+    {
+      "Key": "Kota Manado",
+      "Count": 17
+    },
+    {
+      "Key": "Kota Kendari",
+      "Count": 17
+    },
+    {
+      "Key": "Kota Kupang",
+      "Count": 16
+    },
+    {
+      "Key": "Kota Bogor",
+      "Count": 16
+    },
+    {
+      "Key": "Kota Bekasi",
+      "Count": 16
+    },
+    {
+      "Key": "Kota Yogyakarta",
+      "Count": 15
+    },
+    {
+      "Key": "Kota Batam",
+      "Count": 15
+    },
+    {
+      "Key": "Kota Palu",
+      "Count": 14
+    },
+    {
+      "Key": "Kab. Bantul",
+      "Count": 14
+    },
+    {
+      "Key": "Kab. Bekasi",
+      "Count": 14
+    },
+    {
+      "Key": "Kota Pontianak",
+      "Count": 13
+    },
+    {
+      "Key": "Kab. Serang",
+      "Count": 13
+    },
+    {
+      "Key": "Kota tangerang Selatan",
+      "Count": 13
+    },
+    {
+      "Key": "Kab. Tangerang",
+      "Count": 12
+    },
+    {
+      "Key": "Kab. Sukoharjo",
+      "Count": 12
+    },
+    {
+      "Key": "Kota Bengkulu",
+      "Count": 11
+    },
+    {
+      "Key": "Kab. Deli Serdang",
+      "Count": 11
+    },
+    {
+      "Key": "Kota Palangka Raya",
+      "Count": 11
+    },
+    {
+      "Key": "Kota Tangerang",
+      "Count": 10
+    },
+    {
+      "Key": "Kota Sukabumi",
+      "Count": 9
+    },
+    {
+      "Key": "Kota Depok",
+      "Count": 9
+    },
+    {
+      "Key": "Kab. Muaro Jambi",
+      "Count": 9
+    },
+    {
+      "Key": "Kab. Ogan Ilir",
+      "Count": 9
+    },
+    {
+      "Key": "Kota Cirebon",
+      "Count": 9
+    },
+    {
+      "Key": "Kota Kediri",
+      "Count": 9
+    },
+    {
+      "Key": "Kota Salatiga",
+      "Count": 9
+    },
+    {
+      "Key": "Kab. Manokwari",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Balikpapan",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Gorontalo",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Karawang",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Palopo",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Jayapura",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Buleleng",
+      "Count": 7
+    },
+    {
+      "Key": "Kota Tasikmalaya",
+      "Count": 7
+    },
+    {
+      "Key": "Kota Tegal",
+      "Count": 7
+    },
+    {
+      "Key": "Kab. Bandung",
+      "Count": 7
+    },
+    {
+      "Key": "Kab. Gresik",
+      "Count": 7
+    },
+    {
+      "Key": "Kota Pematang Siantar",
+      "Count": 7
+    },
+    {
+      "Key": "Kota Serang",
+      "Count": 7
+    },
+    {
+      "Key": "Kota Jambi",
+      "Count": 6
+    },
+    {
+      "Key": "Kota Jakarta Utara",
+      "Count": 6
+    },
+    {
+      "Key": "Kota Bukittinggi",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Purwakarta",
+      "Count": 6
+    },
+    {
+      "Key": "Kota Madiun",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Cirebon",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Gorontalo",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Sidoarjo",
+      "Count": 6
+    },
+    {
+      "Key": "Kota Ternate",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Bangka",
+      "Count": 6
+    },
+    {
+      "Key": "Kota Lhokseumawe",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Tegal",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Banyuwangi",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Jombang",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Lombok Timur",
+      "Count": 5
+    },
+    {
+      "Key": "Kota Pekalongan",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Ponorogo",
+      "Count": 5
+    },
+    {
+      "Key": "Kota Sorong",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Gowa",
+      "Count": 5
+    },
+    {
+      "Key": "Kab. Malang",
+      "Count": 4
+    },
+    {
+      "Key": "Kota Pare-Pare",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Bireuen",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Majene",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Bangkalan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Lamongan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Sumenep",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Merauke",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Mojokerto",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Pasuruan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Pamekasan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Subang",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Sambas",
+      "Count": 4
+    },
+    {
+      "Key": "Kota Cimahi",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Sumbawa",
+      "Count": 4
+    },
+    {
+      "Key": "Kota Metro",
+      "Count": 4
+    },
+    {
+      "Key": "Kota Tarakan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Kolaka",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Bengkalis",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Cilacap",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Sidenreng Rappang",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Aceh Utara",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Magelang",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Aceh Barat",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Probolinggo",
+      "Count": 3
+    },
+    {
+      "Key": "Kota Baubau",
+      "Count": 3
+    },
+    {
+      "Key": "Kota Magelang",
+      "Count": 3
+    },
+    {
+      "Key": "Kota Tidore Kepulauan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Kudus",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Kebumen",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Cianjur",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Pringsewu",
+      "Count": 3
+    },
+    {
+      "Key": "Kota Lubuk Linggau",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Klaten",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Gorontalo Utara",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Kediri",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Rokan Hulu",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Batang Hari",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Banggai",
+      "Count": 3
+    },
+    {
+      "Key": "Kota Tanjungpinang",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. halmahera Utara",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Tanah Laut",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Lebak",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Kutai Timur",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Ciamis",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Blitar",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Brebes",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Bone",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Situbondo",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Kendal",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Sikka",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Prabumulih",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Manggarai",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Mamuju",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Nagakeo",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Pangkalpinang",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Ogan Komering Ulu",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Labuhan Batu",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Karimun",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Ogan Komering Ulu Timur",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Bone Bolango",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Mimika",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Lima Puluh Koto",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Purworejo",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Lumajang",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Musi Banyu Asin",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Padang Sidempuan",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Bojonegoro",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Jepara",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Fak-Fak",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Rejang Lebong",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Cilegon",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Bitung",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Malinau",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Tulungagung",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Belitung",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Pariaman",
+      "Count": 1
+    },
+    {
+      "Key": "Kota. Kotamobagu",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Dumai",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Mojokerto",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Asahan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Nias Selatan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Purbalingga",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Tebing Tinggi",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pemalang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Manggarai Barat",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tapin",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Bintan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Dairi",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Soppeng",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Minahasa Selatan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Siak",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tebo",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Maluku Tenggara Barat",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Karanganyar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Alor",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kepulauan Meranti",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Gunung Sitoli",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Boyolali",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Simalungun",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kaimana",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Hulu Sungai Selatan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Karo",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Pagar Alam",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tulang Bawang Barat",
+      "Count": 1
+    },
+    {
+      "Key": "Kota. Tual",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Bungo",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Singkawang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Aceh Tenggara",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Magetan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lampung Selatan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Garut",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Nganjuk",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Berau",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Barito Kuala",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Binjai",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Rembang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pidie",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lahat",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lingga",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Tomohon",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Langsa",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tuban",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Solok Selatan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tanah Datar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Minahasa Utara",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kuningan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Minahasa",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Sungai Penuh",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Sukabumi",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Wonosobo",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Ende",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Majalengka",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Banjar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pandeglang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Dompu",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Batu",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kepulauan Morotai",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Bandung Barat",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lombok Utara",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Bombana",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pangkajene Kepulauan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Banjarnegara",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kotawaringin Barat",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tasikmalaya",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Solok",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kampar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Aceh Besar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kuantan Singingi",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Agam",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Sumba Barat Daya",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Sorong",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Bima",
+      "Count": 1
+    },
+    {
+      "Key": "Kota Padang Panjang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Indragiri Hilir",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Semarang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pekalongan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Aceh Tengah",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kotawaringin Timur",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Ogan Komering Ulu Selatan",
+      "Count": 1
+    }
+  ],
+  "sumber": "akreditasi: direktori prodi BAN-PT (banpt.or.id); data prodi \u0026 dosen: Portal Data Kemdiktisaintek (dataset PDDikti 2025); ambang skor: Lampiran 4 PerBAN-PT No. 15/2022 (IAPS LAMSAMA 1.0)"
+}

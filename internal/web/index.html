@@ -24,6 +24,12 @@
   .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; padding: 16px; margin: 16px 0; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .scrape-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+  .scrape-form label { display: grid; gap: 4px; font-size: .9rem; }
+  .scrape-form input, .scrape-form button { font: inherit; padding: 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); }
+  .scrape-form button { background: var(--series); border-color: var(--series); color: #ffffff; cursor: pointer; }
+  .scrape-form button:disabled { opacity: .6; cursor: wait; }
+  #scrape-status { min-height: 1.5em; margin: 10px 0 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
   .filters input[type=search], .filters select { font: inherit; padding: 6px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
   .filters input[type=search] { flex: 1 1 220px; }
@@ -46,6 +52,24 @@
 <main>
   <h1>Program Studi &amp; Akreditasi</h1>
   <p class="muted" id="sumber">Memuat data…</p>
+
+  <section class="card">
+    <h2>Ambil data baru</h2>
+    <p class="muted">Kosongkan provinsi, jenjang, atau kata kunci untuk mengambil semua yang tersedia. Pisahkan beberapa kata kunci dengan koma.</p>
+    <form class="scrape-form" id="scrape-form">
+      <label>Provinsi
+        <input id="scrape-prov" type="text" placeholder="Kosong = semua provinsi">
+      </label>
+      <label>Jenjang
+        <input id="scrape-jenjang" type="text" placeholder="Kosong = semua jenjang">
+      </label>
+      <label>Kata kunci prodi
+        <input id="scrape-prodi" type="text" placeholder="Akuntansi, Pertanian, Kedokteran">
+      </label>
+      <button type="submit">Mulai scraping</button>
+    </form>
+    <p class="muted" id="scrape-status" role="status" aria-live="polite"></p>
+  </section>
 
   <section class="card stats" aria-label="Ringkasan">
     <div class="stat"><span class="muted">Jumlah prodi</span><b id="s-jumlah">–</b></div>
@@ -94,6 +118,7 @@ const akRank = (p) => AK.indexOf(akOf(p));
 
 const COLS = [
   { key: "nama", label: "Prodi", get: (p) => p.nama },
+  { key: "jenjang", label: "Jenjang", get: (p) => p.jenjang },
   { key: "nama_pt", label: "Kampus", get: (p) => p.nama_pt },
   { key: "kab", label: "Kab/Kota", get: (p) => p.kabupaten },
   { key: "ak", label: "Akreditasi", get: akRank, show: akOf },
@@ -166,12 +191,20 @@ function hbarPath(x, y, w, h, r) {
   return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
 }
 
-function fillSelect(sel, values) {
+function fillSelect(sel, placeholder, values) {
+  const first = el("option", placeholder);
+  first.value = "";
+  sel.replaceChildren(first);
   for (const v of values) sel.append(el("option", v));
 }
 
-async function main() {
-  const [prodi, ring] = await Promise.all([fetch("/api/prodi").then((r) => r.json()), fetch("/api/ringkasan").then((r) => r.json())]);
+async function fetchJSON(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error((await response.text()) || response.statusText);
+  return response.json();
+}
+
+function updateData(prodi, ring) {
   all = prodi;
   AK = ring.per_akreditasi.map((c) => c.Key);
   const count = (k) => (ring.per_akreditasi.find((c) => c.Key === k) || { Count: 0 }).Count;
@@ -180,11 +213,47 @@ async function main() {
   $("s-unggul").textContent = count("Unggul");
   $("s-bs").textContent = count("Baik Sekali");
   $("s-kosong").textContent = count("Tidak ditemukan");
-  fillSelect($("ak"), AK);
-  fillSelect($("kab"), ring.per_kabupaten.map((c) => c.Key).filter((k) => k !== "-").sort());
-
-  ["q", "ak", "kab"].forEach((id) => $(id).addEventListener("input", render));
+  $("q").value = "";
+  fillSelect($("ak"), "Semua akreditasi", AK);
+  fillSelect($("kab"), "Semua kabupaten/kota", ring.per_kabupaten.map((c) => c.Key).filter((k) => k !== "-").sort());
   render();
+}
+
+async function loadData() {
+  const [prodi, ring] = await Promise.all([
+    fetchJSON("/api/prodi"),
+    fetchJSON("/api/ringkasan"),
+  ]);
+  updateData(prodi, ring);
+}
+
+async function main() {
+  ["q", "ak", "kab"].forEach((id) => $(id).addEventListener("input", render));
+  $("scrape-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = $("scrape-form").querySelector("button");
+    const status = $("scrape-status");
+    button.disabled = true;
+    status.textContent = "Scraping berjalan. Proses dapat memerlukan beberapa menit; jangan tutup halaman.";
+    try {
+      const result = await fetchJSON("/api/scrape", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provinsi: $("scrape-prov").value.trim(),
+          jenjang: $("scrape-jenjang").value.trim(),
+          prodi: $("scrape-prodi").value.trim(),
+        }),
+      });
+      await loadData();
+      status.textContent = "Selesai: " + result.jumlah_prodi + " prodi dimuat.";
+    } catch (e) {
+      status.textContent = "Scraping gagal: " + e.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+  await loadData();
 }
 main().catch((e) => { $("sumber").textContent = "Gagal memuat data: " + e.message; });
 </script>
