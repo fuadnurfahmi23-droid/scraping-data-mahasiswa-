@@ -1,0 +1,199 @@
+{
+  "jumlah_prodi": 157,
+  "rata_rata_skor": 59.40911190512169,
+  "data_tidak_lengkap": 8,
+  "tahun_data": 2025,
+  "per_akreditasi": [
+    {
+      "Key": "Unggul",
+      "Count": 24
+    },
+    {
+      "Key": "Baik Sekali",
+      "Count": 46
+    },
+    {
+      "Key": "B",
+      "Count": 6
+    },
+    {
+      "Key": "Baik",
+      "Count": 50
+    },
+    {
+      "Key": "Terakreditasi",
+      "Count": 12
+    },
+    {
+      "Key": "Terakreditasi Pertama",
+      "Count": 6
+    },
+    {
+      "Key": "Tidak ditemukan",
+      "Count": 13
+    }
+  ],
+  "per_predikat": [
+    {
+      "Key": "Unggul",
+      "Count": 11
+    },
+    {
+      "Key": "Baik Sekali",
+      "Count": 21
+    },
+    {
+      "Key": "Baik",
+      "Count": 88
+    },
+    {
+      "Key": "Kurang",
+      "Count": 29
+    },
+    {
+      "Key": "Data kosong",
+      "Count": 8
+    }
+  ],
+  "per_kelompok": [
+    {
+      "Key": "PTS",
+      "Count": 137
+    },
+    {
+      "Key": "PTN",
+      "Count": 18
+    },
+    {
+      "Key": "PTA",
+      "Count": 2
+    }
+  ],
+  "per_kabupaten": [
+    {
+      "Key": "Kota Surabaya",
+      "Count": 39
+    },
+    {
+      "Key": "Kota Malang",
+      "Count": 24
+    },
+    {
+      "Key": "Kab. Gresik",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Kediri",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Sidoarjo",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Jombang",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Sumenep",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Malang",
+      "Count": 5
+    },
+    {
+      "Key": "Kota Madiun",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Jember",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Lamongan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Banyuwangi",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Pasuruan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Probolinggo",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Bojonegoro",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Pamekasan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Bangkalan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Situbondo",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Nganjuk",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Ponorogo",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Pasuruan",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Blitar",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Mojokerto",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Tuban",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Trenggalek",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Blitar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lumajang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Magetan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pacitan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kediri",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tulungagung",
+      "Count": 1
+    }
+  ],
+  "sumber": "akreditasi: direktori prodi BAN-PT (banpt.or.id); data prodi \u0026 dosen: Portal Data Kemdiktisaintek (dataset PDDikti 2025); ambang skor: Lampiran 4 PerBAN-PT No. 15/2022 (IAPS LAMSAMA 1.0)"
+}

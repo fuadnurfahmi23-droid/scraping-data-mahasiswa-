@@ -1,90 +1,199 @@
 {
-  "total": 1102,
-  "per_penyebab": [
+  "jumlah_prodi": 157,
+  "rata_rata_skor": 59.40911190512169,
+  "data_tidak_lengkap": 8,
+  "tahun_data": 2025,
+  "per_akreditasi": [
     {
-      "penyebab": "Belum diketahui / lainnya",
-      "jumlah": 351,
-      "persen": 31.851179673321234
+      "Key": "Unggul",
+      "Count": 24
     },
     {
-      "penyebab": "Dugaan bunuh diri",
-      "jumlah": 221,
-      "persen": 20.054446460980035
-    },
-    {
-      "penyebab": "Kecelakaan lalu lintas",
-      "jumlah": 217,
-      "persen": 19.691470054446462
-    },
-    {
-      "penyebab": "Tenggelam / hanyut",
-      "jumlah": 98,
-      "persen": 8.892921960072595
-    },
-    {
-      "penyebab": "Kegiatan kampus (diksar, ospek, KKN, UKM)",
-      "jumlah": 75,
-      "persen": 6.805807622504537
-    },
-    {
-      "penyebab": "Kekerasan / penganiayaan",
-      "jumlah": 69,
-      "persen": 6.261343012704174
-    },
-    {
-      "penyebab": "Alam (pendakian, longsor, banjir, dll.)",
-      "jumlah": 29,
-      "persen": 2.6315789473684212
-    },
-    {
-      "penyebab": "Kebakaran, keracunan, listrik \u0026 kecelakaan lain",
-      "jumlah": 22,
-      "persen": 1.9963702359346642
-    },
-    {
-      "penyebab": "Sakit / masalah kesehatan",
-      "jumlah": 20,
-      "persen": 1.8148820326678765
-    }
-  ],
-  "per_tahun": [
-    {
-      "Key": 2023,
-      "Count": 264
-    },
-    {
-      "Key": 2024,
-      "Count": 228
-    },
-    {
-      "Key": 2025,
-      "Count": 246
-    },
-    {
-      "Key": 2026,
-      "Count": 364
-    }
-  ],
-  "sumber_teratas": [
-    {
-      "Key": "detikcom",
-      "Count": 260
-    },
-    {
-      "Key": "detikNews",
-      "Count": 122
-    },
-    {
-      "Key": "Kompas.com",
-      "Count": 85
-    },
-    {
-      "Key": "CNN Indonesia",
+      "Key": "Baik Sekali",
       "Count": 46
     },
     {
-      "Key": "kumparan",
-      "Count": 34
+      "Key": "B",
+      "Count": 6
+    },
+    {
+      "Key": "Baik",
+      "Count": 50
+    },
+    {
+      "Key": "Terakreditasi",
+      "Count": 12
+    },
+    {
+      "Key": "Terakreditasi Pertama",
+      "Count": 6
+    },
+    {
+      "Key": "Tidak ditemukan",
+      "Count": 13
     }
-  ]
+  ],
+  "per_predikat": [
+    {
+      "Key": "Unggul",
+      "Count": 11
+    },
+    {
+      "Key": "Baik Sekali",
+      "Count": 21
+    },
+    {
+      "Key": "Baik",
+      "Count": 88
+    },
+    {
+      "Key": "Kurang",
+      "Count": 29
+    },
+    {
+      "Key": "Data kosong",
+      "Count": 8
+    }
+  ],
+  "per_kelompok": [
+    {
+      "Key": "PTS",
+      "Count": 137
+    },
+    {
+      "Key": "PTN",
+      "Count": 18
+    },
+    {
+      "Key": "PTA",
+      "Count": 2
+    }
+  ],
+  "per_kabupaten": [
+    {
+      "Key": "Kota Surabaya",
+      "Count": 39
+    },
+    {
+      "Key": "Kota Malang",
+      "Count": 24
+    },
+    {
+      "Key": "Kab. Gresik",
+      "Count": 8
+    },
+    {
+      "Key": "Kota Kediri",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Sidoarjo",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Jombang",
+      "Count": 8
+    },
+    {
+      "Key": "Kab. Sumenep",
+      "Count": 6
+    },
+    {
+      "Key": "Kab. Malang",
+      "Count": 5
+    },
+    {
+      "Key": "Kota Madiun",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Jember",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Lamongan",
+      "Count": 4
+    },
+    {
+      "Key": "Kab. Banyuwangi",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Pasuruan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Probolinggo",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Bojonegoro",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Pamekasan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Bangkalan",
+      "Count": 3
+    },
+    {
+      "Key": "Kab. Situbondo",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Nganjuk",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Ponorogo",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Pasuruan",
+      "Count": 2
+    },
+    {
+      "Key": "Kota Blitar",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Mojokerto",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Tuban",
+      "Count": 2
+    },
+    {
+      "Key": "Kab. Trenggalek",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Blitar",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Lumajang",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Magetan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Pacitan",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Kediri",
+      "Count": 1
+    },
+    {
+      "Key": "Kab. Tulungagung",
+      "Count": 1
+    }
+  ],
+  "sumber": "akreditasi: direktori prodi BAN-PT (banpt.or.id); data prodi \u0026 dosen: Portal Data Kemdiktisaintek (dataset PDDikti 2025); ambang skor: Lampiran 4 PerBAN-PT No. 15/2022 (IAPS LAMSAMA 1.0)"
 }

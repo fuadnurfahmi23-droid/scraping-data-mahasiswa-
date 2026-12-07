@@ -1,0 +1,158 @@
+﻿peringkat,predikat_skor,skor,data_tidak_lengkap,nama_pt,kelompok,kode_pt,kode_prodi,prodi,jenjang,kabupaten,akreditasi,mahasiswa,dosen_tetap,dosen_tidak_tetap,maba,lulusan
+1,Unggul,100.0,false,Sekolah Tinggi Teknologi Stikma Internasional,PTS,073096,55201,Teknik Informatika,S1,Kota Malang,Baik,196,16,0,37,31
+2,Unggul,100.0,false,Universitas Dinamika,PTS,071099,57201,Sistem Informasi,S1,Kota Surabaya,Unggul,362,23,1,57,102
+3,Unggul,100.0,false,Universitas Gajayana,PTS,071051,57201,Sistem Informasi,S1,Kota Malang,Baik Sekali,180,12,0,21,35
+4,Unggul,100.0,false,Universitas Qomaruddin,PTS,071097,55201,Teknik Informatika,S1,Kab. Gresik,Baik,168,15,0,20,35
+5,Unggul,98.2,false,Universitas Islam Negeri Sunan Ampel,PTA,201007,55201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,368,18,0,100,62
+6,Unggul,95.0,false,Universitas Wijaya Putra,PTS,071011,55202,Teknik Informatika,S1,Kota Surabaya,Baik,178,9,0,37,13
+7,Unggul,94.5,false,Institut Sains dan Teknologi Terpadu Surabaya,PTS,072021,55201,Informatika,S1,Kota Surabaya,Unggul,342,16,0,35,89
+8,Unggul,93.3,false,Institut Sains dan Teknologi Terpadu Surabaya,PTS,072021,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,96,8,0,12,22
+9,Unggul,93.3,false,Universitas Ma Chung,PTS,071074,55201,Teknik Informatika,S1,Kab. Malang,Unggul,96,8,0,18,13
+10,Unggul,91.1,false,Sekolah Tinggi Ilmu Komputer PGRI Banyuwangi,PTS,073072,55201,Teknik Informatika,S1,Kab. Banyuwangi,Baik Sekali,289,13,0,36,65
+11,Unggul,90.5,false,Sekolah Tinggi Teknologi Cahaya Surya,PTS,073081,55201,Teknik Informatika,S1,Kota Kediri,Tidak ditemukan,68,7,0,11,12
+12,Baik Sekali,90.0,false,Universitas Ciputra Surabaya,PTS,071071,55206,Informatika (Kampus Kota Makassar),S1,Kota Surabaya,Baik Sekali,74,6,0,29,0
+13,Baik Sekali,90.0,false,Universitas Ma Chung,PTS,071074,57201,Sistem Informasi,S1,Kab. Malang,Unggul,92,6,0,18,18
+14,Baik Sekali,90.0,false,Universitas Nahdlatul Ulama Sidoarjo,PTS,071082,57201,Sistem Informasi,S1,Kab. Sidoarjo,Baik,82,6,0,14,18
+15,Baik Sekali,90.0,false,Universitas PGRI Madiun,PTS,071091,57201,Sistem Informasi,S1,Kota Madiun,Baik Sekali,102,6,0,24,20
+16,Baik Sekali,88.3,false,Institut Teknologi dan Bisnis Yadika Pasuruan,PTS,072040,57201,Sistem Informasi,S1,Kab. Pasuruan,Tidak ditemukan,59,5,0,18,0
+17,Baik Sekali,88.3,false,Universitas 45 Surabaya,PTS,071016,55201,Teknik Informatika,S1,Kota Surabaya,Baik,94,5,0,2,5
+18,Baik Sekali,88.3,false,Universitas Hayam Wuruk Perbanas,PTS,071105,55201,Informatika,S1,Kota Surabaya,Baik Sekali,50,5,0,25,8
+19,Baik Sekali,88.3,false,Universitas Hayam Wuruk Perbanas,PTS,071105,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,64,5,0,19,11
+20,Baik Sekali,88.3,false,Universitas Islam Raden Rahmat,PTS,071084,57201,Sistem Informasi,S1,Kab. Malang,Baik,100,5,0,12,5
+21,Baik Sekali,88.3,false,Universitas Katolik Darma Cendika,PTS,071019,55201,Ilmu Informatika,S1,Kota Surabaya,Baik,72,5,0,17,11
+22,Baik Sekali,88.3,false,Universitas Muhammadiyah Gresik,PTS,071059,57201,Sistem Informasi,S1,Kab. Gresik,Baik,71,5,0,21,8
+23,Baik Sekali,88.3,false,Universitas Panca Marga,PTS,071038,55201,Informatika,S1,Kab. Probolinggo,Baik,93,5,0,40,0
+24,Baik Sekali,87.1,false,Universitas Pesantren Tinggi Darul  ulum,PTS,071065,57201,Sistem Informasi,S1,Kab. Jombang,Baik Sekali,302,13,0,48,56
+25,Baik Sekali,85.4,false,Institut Teknologi Al Mahrusiyah,PTS,072035,55202,Informatika,S1,Kota Kediri,Tidak ditemukan,59,7,0,30,0
+26,Baik Sekali,85.1,false,Institut Informatika Indonesia Surabaya,PTS,072014,55201,Teknik Informatika,S1,Kota Surabaya,Baik Sekali,46,5,0,9,6
+27,Baik Sekali,82.7,false,Institut Sains Dan Teknologi Palapa,PTS,072013,55201,Teknik Informatika,S1,Kota Malang,Tidak ditemukan,43,5,0,0,0
+28,Baik Sekali,81.3,false,Institut Teknologi dan Bisnis Trenggalek,PTS,072033,56201,Ilmu Komputer,S1,Kab. Trenggalek,Baik,47,6,0,18,1
+29,Baik Sekali,78.6,false,Universitas Ciputra Surabaya,PTS,071071,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,217,9,0,50,42
+30,Baik Sekali,78.0,false,Universitas PGRI Kanjuruhan Malang,PTS,071103,57201,Sistem Informasi,S1,Kota Malang,B,138,6,0,16,10
+31,Baik Sekali,76.3,false,Sekolah Tinggi Teknologi Muhammadiyah AR Fachruddin,PTS,073182,55201,Informatika,S1,Kab. Bojonegoro,Baik,35,5,0,3,0
+32,Baik Sekali,75.6,false,Institut Teknologi Al Mahrusiyah,PTS,072035,57201,Sistem Informasi,S1,Kota Kediri,Tidak ditemukan,44,7,1,21,0
+33,Baik,75.1,false,Universitas Ibrahimy,PTS,071095,55201,Ilmu Komputer,S1,Kab. Situbondo,Baik,169,7,0,33,34
+34,Baik,74.5,false,Universitas Wahidiyah,PTS,071087,55202,Teknik Informatika,S1,Kota Kediri,Baik,40,7,0,7,9
+35,Baik,72.7,false,Universitas Wiraraja,PTS,071058,55201,Informatika,S1,Kab. Sumenep,Baik,146,6,0,28,29
+36,Baik,70.7,false,Universitas Katolik Widya Karya,PTS,071026,57201,Sistem Informasi,S1,Kota Malang,Baik,31,6,0,11,0
+37,Baik,70.3,false,Institut Teknologi Insan Cendekia Mandiri,PTS,072030,55202,Informatika,S1,Kab. Sidoarjo,Baik,71,3,0,9,2
+38,Baik,68.9,false,Universitas Bhayangkara Surabaya,PTS,071010,55201,Teknik Informatika,S1,Kota Surabaya,Baik Sekali,301,11,0,20,48
+39,Baik,68.3,false,Universitas Ciputra Surabaya,PTS,071071,55201,Informatika,S1,Kota Surabaya,Unggul,335,12,0,114,47
+40,Baik,68.3,false,Universitas Surabaya,PTS,071004,57201,Sistem Informasi,S1,Kota Surabaya,Unggul,25,5,0,25,0
+41,Baik,67.7,false,Institut Teknologi Mojosari,PTS,072032,57201,Sistem Informasi,S1,Kab. Nganjuk,Baik,182,7,0,69,12
+42,Baik,66.6,false,Universitas Widya Kartika,PTS,071017,55201,Teknik Informatika,S1,Kota Surabaya,Terakreditasi,123,5,1,15,12
+43,Baik,66.4,false,Universitas Jember,PTN,001025,55201,Informatika,S1,Kab. Jember,Baik Sekali,483,17,1,91,66
+44,Baik,66.3,false,Sekolah Tinggi Teknologi Pomosda,PTS,073113,55201,Teknik Informatika,S1,Kab. Nganjuk,Baik,42,6,3,6,16
+45,Baik,65.4,false,Universitas Katolik Widya Mandala Surabaya,PTS,071003,55200,Informatika,S1,Kota Surabaya,Terakreditasi,24,7,0,24,0
+46,Baik,64.7,false,Universitas Wiraraja,PTS,071058,57201,Sistem Informasi,S1,Kab. Sumenep,Baik,22,6,0,7,5
+47,Baik,64.0,false,Universitas Madura,PTS,071048,55202,Informatika,S1,Kab. Pamekasan,Baik,348,12,0,87,34
+48,Baik,60.7,false,Universitas Anwar Medika,PTS,071108,57201,Sistem Informasi,S1,Kab. Sidoarjo,Baik,19,4,1,5,0
+49,Baik,60.0,false,Institut Teknologi Adhi Tama Surabaya,PTS,072002,55201,Teknik Informatika,S1,Kota Surabaya,Unggul,810,14,0,103,86
+50,Baik,60.0,false,Institut Teknologi Nasional Malang,PTS,072004,55201,Teknik Informatika,S1,Kota Malang,Baik Sekali,656,15,0,71,122
+51,Baik,60.0,false,Institut Teknologi Sepuluh Nopember,PTN,002002,57201,Sistem Informasi,S1,Kota Surabaya,Unggul,854,20,0,208,171
+52,Baik,60.0,false,Institut Teknologi Sepuluh Nopember,PTN,002002,55201,Teknik Informatika,S1,Kota Surabaya,Unggul,1197,24,0,267,244
+53,Baik,60.0,false,Institut Teknologi dan Bisnis Asia Malang,PTS,072023,55201,Teknik Informatika,S1,Kota Malang,Baik Sekali,641,12,0,99,125
+54,Baik,60.0,false,Universitas 17 Agustus 1945 Surabaya,PTS,071001,55201,Teknik Informatika,S1,Kota Surabaya,Unggul,1206,14,0,178,171
+55,Baik,60.0,false,Universitas Bhinneka Nusantara,PTS,071127,55200,Informatika,S1,Kota Malang,Baik Sekali,439,13,0,0,55
+56,Baik,60.0,false,Universitas Brawijaya,PTN,001019,57201,Sistem Informasi,S1,Kota Malang,Unggul,957,15,0,222,236
+57,Baik,60.0,false,Universitas Brawijaya,PTN,001019,55201,Teknik Informatika,S1,Kota Malang,Unggul,1155,33,0,237,243
+58,Baik,60.0,false,Universitas Dr Soetomo,PTS,071005,55201,Teknik Informatika,S1,Kota Surabaya,B,696,14,0,72,108
+59,Baik,60.0,false,Universitas Islam Lamongan,PTS,071067,55201,Teknik Informatika,S1,Kab. Lamongan,Baik Sekali,602,18,0,103,121
+60,Baik,60.0,false,Universitas Islam Madura,PTS,071068,55201,Teknik Informatika,S1,Kab. Pamekasan,Unggul,529,12,0,130,63
+61,Baik,60.0,false,Universitas Islam Negeri Maulana Malik Ibrahim,PTA,201003,55201,Teknik Informatika,S1,Kota Malang,Unggul,1032,29,2,264,165
+62,Baik,60.0,false,Universitas Jember,PTN,001025,57201,Sistem Informasi,S1,Kab. Jember,Unggul,522,16,0,94,131
+63,Baik,60.0,false,Universitas Kristen Petra,PTS,071002,55201,Informatika,S1,Kota Surabaya,Unggul,865,17,1,176,189
+64,Baik,60.0,false,Universitas Merdeka Malang,PTS,071025,57201,Sistem Informasi,S1,Kota Malang,Baik Sekali,896,17,0,169,187
+65,Baik,60.0,false,Universitas Muhammadiyah Jember,PTS,071032,55201,Teknik Informatika,S1,Kab. Jember,Unggul,914,17,0,105,75
+66,Baik,60.0,false,Universitas Muhammadiyah Malang,PTS,071024,55201,Informatika,S1,Kota Malang,Unggul,2421,19,0,453,412
+67,Baik,60.0,false,Universitas Muhammadiyah Ponorogo,PTS,071044,55201,Teknik Informatika,S1,Kab. Ponorogo,B,755,16,0,98,131
+68,Baik,60.0,false,Universitas Muhammadiyah Sidoarjo,PTS,071060,55201,Informatika,S1,Kab. Sidoarjo,Unggul,913,19,0,122,178
+69,Baik,60.0,false,Universitas Nurul Jadid,PTS,071094,55201,Teknik Informatika,S1,Kab. Probolinggo,Baik Sekali,1042,25,0,167,184
+70,Baik,60.0,false,Universitas Nusantara PGRI Kediri,PTS,071072,55201,Teknik Informatika,S1,Kota Kediri,Baik Sekali,1083,20,0,220,163
+71,Baik,60.0,false,Universitas PGRI Kanjuruhan Malang,PTS,071103,55201,Teknik Informatika,S1,Kota Malang,Baik Sekali,362,12,0,61,65
+72,Baik,60.0,false,Universitas PGRI Madiun,PTS,071091,55201,Teknik Informatika,S1,Kota Madiun,Baik Sekali,583,15,0,94,97
+73,Baik,60.0,false,Universitas Pembangunan Nasional Veteran Jawa Timur,PTN,001059,55202,Informatika,S1,Kota Surabaya,Baik Sekali,1654,29,0,359,196
+74,Baik,60.0,false,Universitas Pembangunan Nasional Veteran Jawa Timur,PTN,001059,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,1174,29,0,272,200
+75,Baik,60.0,false,Universitas Trunodjoyo Madura,PTN,001043,83207,Pendidikan Informatika,S1,Kab. Bangkalan,Tidak ditemukan,570,14,0,109,107
+76,Baik,60.0,false,Universitas Trunodjoyo Madura,PTN,001043,57201,Sistem Informasi,S1,Kab. Bangkalan,Tidak ditemukan,909,25,0,159,253
+77,Baik,60.0,false,Universitas Trunodjoyo Madura,PTN,001043,55201,Teknik Informatika,S1,Kab. Bangkalan,Tidak ditemukan,1010,29,0,234,115
+78,Baik,59.3,false,Institut Informatika Indonesia Surabaya,PTS,072014,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,14,6,0,0,3
+79,Baik,58.3,false,Universitas Yudharta Pasuruan,PTS,071069,55201,Teknik Informatika,S1,Kab. Pasuruan,Baik Sekali,425,11,0,83,75
+80,Baik,58.0,false,Universitas Muhammadiyah Lamongan,PTS,071096,57305,Informatika Medis,S1,Kab. Lamongan,Terakreditasi,12,6,0,8,0
+81,Baik,57.9,false,Universitas PGRI Jombang,PTS,071115,55200,Informatika,S1,Kab. Jombang,Baik,12,5,0,10,0
+82,Baik,57.9,false,Universitas Surabaya,PTS,071004,55201,Teknik Informatika,S1,Kota Surabaya,Unggul,930,18,3,170,170
+83,Baik,57.4,false,Universitas Merdeka Pasuruan,PTS,071031,55201,Teknik Informatika,S1,Kota Pasuruan,Baik Sekali,200,7,0,24,21
+84,Baik,57.3,false,Universitas PGRI Jombang,PTS,071115,57201,Sistem Informasi,S1,Kab. Jombang,Baik,11,6,0,10,0
+85,Baik,56.7,false,Universitas Islam Darul `ulum,PTS,071062,55200,Informatika,S1,Kab. Lamongan,Terakreditasi,10,6,0,10,0
+86,Baik,56.7,false,Institut Teknologi Adhi Tama Surabaya,PTS,072002,57201,Sistem Informasi,S1,Kota Surabaya,B,592,10,0,44,68
+87,Baik,56.7,false,Universitas Nahdlatul Ulama Blitar,PTS,071090,55201,Ilmu Komputer,S1,Kota Blitar,Baik,522,10,0,80,82
+88,Baik,56.7,false,Universitas Negeri Malang,PTN,001033,55201,Teknik Informatika,S1,Kota Malang,Unggul,406,10,0,111,74
+89,Baik,56.7,false,Universitas Negeri Surabaya,PTN,001039,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,906,10,0,245,79
+90,Baik,56.3,false,Universitas Bina Sehat PPNI Mojokerto,PTS,071109,55202,Informatika,S1,Kab. Mojokerto,Baik,10,5,0,6,0
+91,Baik,56.0,false,Universitas Yos Soedarso,PTS,071013,55201,Informatika,S1,Kota Surabaya,Baik,9,6,0,0,1
+92,Baik,55.6,false,Universitas KH. Bahaudin Mudhary Madura,PTS,071098,59201,Sistem Informasi,S1,Kab. Sumenep,Baik,445,11,2,85,44
+93,Baik,55.0,false,Universitas Negeri Malang,PTN,001033,83207,Pendidikan Teknik Informatika,S1,Kota Malang,Unggul,418,9,0,113,99
+94,Baik,55.0,false,Universitas Nusantara PGRI Kediri,PTS,071072,57201,Sistem Informasi,S1,Kota Kediri,Baik Sekali,464,9,0,118,76
+95,Baik,54.7,false,Universitas Bakti Indonesia,PTS,071078,57201,Sistem Informasi,S1,Kab. Banyuwangi,Baik,142,5,0,3,14
+96,Baik,54.7,false,Universitas Madani Indonesia,PTS,071122,55200,Informatika,S1,Kab. Blitar,Baik,8,5,0,8,0
+97,Baik,54.7,false,Universitas Negeri Surabaya,PTN,001039,55214,Informatika (Kampus Kabupaten Magetan),S1,Kota Surabaya,Tidak ditemukan,142,5,0,142,0
+98,Baik,53.3,false,Institut Teknologi dan Bisnis Widya Gama Lumajang,PTS,072034,55202,Informatika,S1,Kab. Lumajang,Baik,251,8,0,82,0
+99,Baik,53.3,false,Universitas Airlangga,PTN,001004,57201,Sistem Informasi,S1,Kota Surabaya,Unggul,461,8,0,115,88
+100,Baik,53.3,false,Universitas Internasional Semen Indonesia,PTS,071089,55201,Informatika,S1,Kab. Gresik,Baik Sekali,270,8,0,71,30
+101,Baik,53.3,false,Universitas Nahdlatul Ulama Surabaya,PTS,071079,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,247,8,0,49,42
+102,Baik,53.3,false,Universitas Negeri Surabaya,PTN,001039,55202,Teknik Informatika,S1,Kota Surabaya,Baik Sekali,1041,8,0,236,64
+103,Baik,52.0,false,Universitas PGRI Delta,PTS,071118,57201,Sistem Informasi,S1,Kab. Sidoarjo,Terakreditasi,3,6,0,3,0
+104,Baik,51.7,false,STMIK PPKIA Pradnya Paramita,PTS,073104,57201,Sistem Informasi,S1,Kota Malang,Terakreditasi,218,7,0,17,42
+105,Baik,51.7,false,Universitas Doktor Nugroho Magetan,PTS,071092,55202,Informatika,S1,Kab. Magetan,Terakreditasi,237,7,0,15,27
+106,Baik,51.7,false,Universitas Ibrahimy,PTS,071095,57201,Sistem Informasi,S1,Kab. Situbondo,Baik,320,7,0,55,47
+107,Baik,51.7,false,Universitas Nahdlatul Ulama Sunan Giri,PTS,071088,55201,Teknik Informatika,S1,Kab. Bojonegoro,Baik Sekali,641,7,0,114,120
+108,Baik,51.7,false,Universitas Wijaya Kusuma Surabaya,PTS,071009,55202,Informatika,S1,Kota Surabaya,Unggul,412,7,0,63,52
+109,Baik,51.5,false,Universitas Islam Malang,PTS,071027,55200,Informatika,S1,Kota Malang,Baik,4,5,0,4,0
+110,Baik,50.7,false,Universitas PGRI Delta,PTS,071118,55200,Informatika,S1,Kab. Sidoarjo,Terakreditasi,3,5,0,3,0
+111,Baik,50.7,false,STKIP PGRI Pacitan,PTS,073065,83207,Pendidikan Informatika,S1,Kab. Pacitan,Tidak ditemukan,179,6,0,61,28
+112,Baik,50.0,false,Universitas Brawijaya,PTN,001019,11210,Bioinformatika,S1,Kota Malang,Baik,0,6,0,0,0
+113,Baik,50.0,false,Universitas Darul  ulum,PTS,071023,55201,Teknik Informatika,S1,Kab. Jombang,Baik,185,6,0,16,17
+114,Baik,50.0,false,Universitas Darussalam Gontor,PTS,071085,55202,Teknik Informatika,S1,Kab. Ponorogo,Baik Sekali,299,6,0,86,49
+115,Baik,50.0,false,Universitas KH. A. Wahab Hasbullah,PTS,071081,55202,Informatika,S1,Kab. Jombang,Baik Sekali,352,6,0,64,55
+116,Baik,50.0,false,Universitas KH. A. Wahab Hasbullah,PTS,071081,57201,Sistem Informasi,S1,Kab. Jombang,Tidak ditemukan,203,6,0,44,32
+117,Baik,50.0,false,Universitas Kahuripan Kediri,PTS,071083,55202,Teknik Informatika,S1,Kab. Kediri,Baik,331,6,0,64,41
+118,Baik,50.0,false,Universitas Modern Al Rifa`ie Indonesia,PTS,071126,55208,Ilmu Komputer,S1,Kab. Malang,Baik,0,6,0,0,0
+119,Baik,50.0,false,Universitas Narotama,PTS,071008,57201,Sistem Informasi,S1,Kota Surabaya,Baik Sekali,262,6,0,16,25
+120,Baik,50.0,false,Universitas Sunan Gresik,PTS,071128,57201,Sistem Informasi,S1,Kab. Gresik,Baik,0,6,0,0,0
+121,Kurang,48.3,false,Universitas KH. Bahaudin Mudhary Madura,PTS,071098,55202,Informatika,S1,Kab. Sumenep,Baik,749,8,2,234,43
+122,Kurang,48.3,false,Institut Teknologi dan Bisnis Tuban,PTS,072037,57201,Sistem Informasi,S1,Kab. Tuban,Baik,311,5,0,113,0
+123,Kurang,48.3,false,"Institut Teknologi, Sains, dan Kesehatan RS.DR. Soepraoen Kesdam V/BRW",PTS,072026,55201,Informatika,S1,Kota Malang,Baik Sekali,156,5,0,46,28
+124,Kurang,48.3,false,Universitas Bakti Indonesia,PTS,071078,55201,Teknik Informatika,S1,Kab. Banyuwangi,Baik,229,5,0,34,14
+125,Kurang,48.3,false,Universitas Bhinneka PGRI,PTS,071101,55202,Informatika,S1,Kab. Tulungagung,Baik,361,5,0,85,70
+126,Kurang,48.3,false,Universitas Billfath,PTS,071093,55201,Teknik Informatika,S1,Kab. Lamongan,Baik,196,5,0,17,28
+127,Kurang,48.3,false,Universitas Hafshawaty Zainul Hasan,PTS,071114,55200,Informatika,S1,Kab. Probolinggo,Terakreditasi Pertama,0,5,0,0,0
+128,Kurang,48.3,false,Universitas Hasyim Asy'ari Tebuireng Jombang,PTS,071080,55201,Sistem Informasi,S1,Kab. Jombang,Baik Sekali,182,5,0,24,39
+129,Kurang,48.3,false,Universitas Hasyim Asy'ari Tebuireng Jombang,PTS,071080,55202,Teknik Informatika,S1,Kab. Jombang,Baik,348,5,0,54,47
+130,Kurang,48.3,false,Universitas Islam Balitar,PTS,071070,55201,Teknik Informatika,S1,Kota Blitar,B,447,5,0,165,165
+131,Kurang,48.3,false,Universitas Islam Majapahit,PTS,071066,55202,Informatika,S1,Kab. Mojokerto,Baik,185,5,0,18,23
+132,Kurang,48.3,false,Universitas Maarif Hasyim Latif,PTS,071086,55202,Teknik Informatika,S1,Kab. Sidoarjo,Baik Sekali,279,5,0,49,51
+133,Kurang,48.3,false,Universitas Muhammadiyah Gresik,PTS,071059,55201,Teknik Informatika,S1,Kab. Gresik,B,498,5,0,69,56
+134,Kurang,48.3,false,Universitas Muhammadiyah Surabaya,PTS,071012,55201,Informatika,S1,Kota Surabaya,Baik Sekali,153,5,0,54,14
+135,Kurang,48.3,false,Universitas Nahdlatul Ulama Sidoarjo,PTS,071082,55200,Informatika,S1,Kab. Sidoarjo,Baik Sekali,205,5,0,54,43
+136,Kurang,48.3,false,Universitas Narotama,PTS,071008,55202,Teknik Informatika,S1,Kota Surabaya,Terakreditasi,246,5,0,13,26
+137,Kurang,48.3,false,Universitas PGRI Wiranegara,PTS,071100,57201,Ilmu Komputer,S1,Kota Pasuruan,Baik,331,5,0,58,46
+138,Kurang,48.3,false,Universitas Sunan Gresik,PTS,071128,13265,Informatika Kesehatan,S1,Kab. Gresik,Baik,0,5,0,0,0
+139,Kurang,48.3,false,Universitas Widya Gama,PTS,071030,55201,Teknik Informatika,S1,Kota Malang,Baik Sekali,224,5,0,42,30
+140,Kurang,47.9,false,Universitas PGRI Ronggolawe,PTS,071073,55201,Teknik Informatika,S1,Kab. Tuban,Baik Sekali,438,6,1,97,46
+141,Kurang,46.7,false,Universitas Internasional Semen Indonesia,PTS,071089,57201,Sistem Informasi,S1,Kab. Gresik,Baik Sekali,173,4,0,58,18
+142,Kurang,46.7,false,Universitas Islam Raden Rahmat,PTS,071084,55202,Teknik Informatika,S1,Kab. Malang,Baik,369,4,0,24,10
+143,Kurang,46.7,false,Universitas Muhammadiyah Jember,PTS,071032,57201,Sistem Informasi,S1,Kab. Jember,Baik Sekali,141,4,0,53,0
+144,Kurang,46.7,false,Universitas Nahdlatul Ulama Sunan Giri,PTS,071088,57202,Sistem Informasi,S1,Kab. Bojonegoro,Baik,167,4,0,41,34
+145,Kurang,45.0,false,Universitas Bhinneka Nusantara,PTS,071127,57201,Sistem Informasi,S1,Kota Malang,Terakreditasi,126,3,0,0,16
+146,Kurang,42.5,false,Universitas Islam Madura,PTS,071068,57201,Sistem Informasi,S1,Kab. Pamekasan,Baik Sekali,180,6,2,22,33
+147,Kurang,38.0,false,Universitas Muhammadiyah Madiun,PTS,071102,55200,Informatika,S1,Kota Madiun,Terakreditasi,3,4,2,3,0
+148,Kurang,30.0,false,Universitas Muhammadiyah Madiun,PTS,071102,57201,Sistem Informasi,S1,Kota Madiun,Terakreditasi Pertama,0,2,0,0,0
+149,Kurang,24.0,false,Universitas Gresik,PTS,071020,55201,Ilmu Komputer,S1,Kab. Gresik,Baik,12,2,2,6,0
+150,Data kosong,0.0,true,STMIK Kadiri,PTS,073112,57201,Sistem Informasi,S1,Kota Kediri,Tidak ditemukan,0,0,0,0,0
+151,Data kosong,0.0,true,Sekolah Tinggi Teknik Atlas Nusantara,PTS,073100,55201,Teknik Informatika,S1,Kota Malang,Baik,0,0,0,0,0
+152,Data kosong,0.0,true,Universitas Cahaya Surya,PTS,071129,55201,Teknik Informatika,S1,Kota Kediri,Terakreditasi,0,0,0,0,0
+153,Data kosong,0.0,true,Universitas Ciputra Surabaya,PTS,071071,55224,Informatika (Kampus Jakarta),S1,Kota Surabaya,Terakreditasi Pertama,0,0,0,0,0
+154,Data kosong,0.0,true,Universitas Kanjuruhan,PTS,071050,57201,Sistem Informasi,S1,Kota Malang,Tidak ditemukan,0,0,0,0,0
+155,Data kosong,0.0,true,Universitas PGRI Sumenep,PTS,071130,55200,Informatika,S1,Kab. Sumenep,Terakreditasi Pertama,0,0,0,0,0
+156,Data kosong,0.0,true,Universitas PGRI Sumenep,PTS,071130,57201,Sistem Informasi,S1,Kab. Sumenep,Terakreditasi Pertama,0,0,0,0,0
+157,Data kosong,0.0,true,Universitas Walisongo Gempol Pasuruan,PTS,071131,55200,Informatika,S1,Kab. Pasuruan,Terakreditasi Pertama,0,0,0,0,0

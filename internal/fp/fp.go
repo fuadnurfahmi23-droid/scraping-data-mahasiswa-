@@ -1,10 +1,11 @@
-package main
+package fp
 
 // fp.go — "kotak perkakas" pemrograman fungsional (generik, Go 1.18+).
 //
-// Semua fungsi di file ini PURE: output hanya bergantung pada input,
-// tidak mengubah argumen, dan tidak melakukan I/O (kecuali Retry/ParallelMap
-// yang memang bertugas mengatur waktu & goroutine).
+// Fungsi di file ini pure DARI SISI PEMANGGIL: output hanya bergantung pada
+// input, argumen tidak diubah, dan tidak ada I/O. Di dalamnya boleh ada mutasi
+// LOKAL (mis. map `seen` di UniqueBy, `index` di CountBy) yang tidak terlihat
+// dari luar. Pengecualian: Retry (menunggu waktu) dan ParallelMap (goroutine).
 
 import (
 	"context"
@@ -167,6 +168,14 @@ func Pipe[T any](fns ...func(T) T) func(T) T {
 // jeda 2x lebih lama (exponential backoff). Base case: berhasil,
 // percobaan habis, atau context dibatalkan.
 // ============================================================
+
+// YearRange returns every year from from through to.
+func YearRange(from, to int) []int {
+	if from > to {
+		return []int{}
+	}
+	return append([]int{from}, YearRange(from+1, to)...)
+}
 
 func Retry[T any](ctx context.Context, attempts int, delay time.Duration, f func() Result[T]) Result[T] {
 	r := f()

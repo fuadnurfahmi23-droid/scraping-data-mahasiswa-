@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Studi &amp; Akreditasi</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --series: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --series: #338ced;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--page); color: var(--ink); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  .muted { color: var(--ink-2); font-size: .85rem; }
+  .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; padding: 16px; margin: 16px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+  .filters input[type=search], .filters select { font: inherit; padding: 6px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
+  .filters input[type=search] { flex: 1 1 220px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th button { all: unset; cursor: pointer; font-weight: 600; }
+  th button:focus-visible { outline: 2px solid var(--series); }
+  th[aria-sort=ascending] button::after { content: " ▲"; }
+  th[aria-sort=descending] button::after { content: " ▼"; }
+  svg text { fill: var(--ink-2); font-size: 11px; }
+  .bar { fill: var(--series); }
+  .hit:hover + .bar, .bar.active { opacity: .75; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); padding: 4px 8px; border-radius: 6px; font-size: .8rem; display: none; }
+  details { margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Program Studi &amp; Akreditasi</h1>
+  <p class="muted" id="sumber">Memuat data…</p>
+
+  <section class="card stats" aria-label="Ringkasan">
+    <div class="stat"><span class="muted">Jumlah prodi</span><b id="s-jumlah">–</b></div>
+    <div class="stat"><span class="muted">Akreditasi Unggul</span><b id="s-unggul">–</b></div>
+    <div class="stat"><span class="muted">Akreditasi Baik Sekali</span><b id="s-bs">–</b></div>
+    <div class="stat"><span class="muted">Akreditasi tidak ditemukan</span><b id="s-kosong">–</b></div>
+  </section>
+
+  <section class="card">
+    <h2>Sebaran akreditasi (prodi yang tampil di tabel)</h2>
+    <svg id="chart" width="100%" role="img" aria-label="Jumlah prodi per akreditasi"></svg>
+  </section>
+
+  <section class="card">
+    <h2>Daftar prodi</h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Cari kampus atau prodi…" aria-label="Cari kampus atau prodi">
+      <select id="ak" aria-label="Akreditasi"><option value="">Semua akreditasi</option></select>
+      <select id="kab" aria-label="Kabupaten/kota"><option value="">Semua kabupaten/kota</option></select>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card muted">
+    <b>Keterangan.</b> Akreditasi = peringkat terbaru di direktori BAN-PT, dicocokkan lewat nama kampus + nama prodi + jenjang.
+    "Tidak ditemukan" berarti namanya berbeda di BAN-PT (mis. kampus berganti nama), bukan berarti tidak terakreditasi.
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+"use strict";
+// Semua teks dinamis dipasang lewat textContent (bukan innerHTML) -> aman dari XSS.
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+let AK = [], all = [], sortKey = "ak", sortDir = 1;
+const akOf = (p) => p.akreditasi || "Tidak ditemukan";
+const akRank = (p) => AK.indexOf(akOf(p));
+
+const COLS = [
+  { key: "nama", label: "Prodi", get: (p) => p.nama },
+  { key: "nama_pt", label: "Kampus", get: (p) => p.nama_pt },
+  { key: "kab", label: "Kab/Kota", get: (p) => p.kabupaten },
+  { key: "ak", label: "Akreditasi", get: akRank, show: akOf },
+];
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), ak = $("ak").value, kab = $("kab").value;
+  return all.filter((p) =>
+    (!q || (p.nama + " " + p.nama_pt).toLowerCase().includes(q)) &&
+    (!ak || akOf(p) === ak) && (!kab || p.kabupaten === kab));
+}
+
+// Urutan cadangan saat seri: kampus lalu prodi (supaya stabil).
+const byName = (a, b) => a.nama_pt.localeCompare(b.nama_pt) || a.nama.localeCompare(b.nama);
+
+function render() {
+  const col = COLS.find((c) => c.key === sortKey);
+  const rows = filtered().sort((a, b) => {
+    const x = col.get(a), y = col.get(b);
+    return (x < y ? -1 : x > y ? 1 : 0) * sortDir || byName(a, b);
+  });
+  $("count").textContent = rows.length + " dari " + all.length + " prodi";
+
+  const head = $("head"); head.replaceChildren();
+  for (const c of COLS) {
+    const th = el("th");
+    if (c.key === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
+    const b = el("button", c.label);
+    b.onclick = () => { sortDir = sortKey === c.key ? -sortDir : 1; sortKey = c.key; render(); };
+    th.append(b); head.append(th);
+  }
+
+  const body = $("rows"); body.replaceChildren();
+  for (const p of rows) {
+    const tr = el("tr");
+    for (const c of COLS) {
+      const v = c.show ? c.show(p) : c.get(p);
+      tr.append(el("td", v === "" ? "–" : String(v)));
+    }
+    body.append(tr);
+  }
+  drawChart(rows);
+}
+
+// Batang horizontal: label akreditasi bisa panjang ("Terakreditasi Sementara").
+function drawChart(rows) {
+  const svg = $("chart"), NS = "http://www.w3.org/2000/svg";
+  const L = 170, R = 40, W = 600, ROW = 26, H = AK.length * ROW + 8;
+  const counts = AK.map((k) => rows.filter((p) => akOf(p) === k).length);
+  const max = Math.max(1, ...counts), x = (n) => (W - L - R) * n / max;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.replaceChildren();
+  const mk = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  mk("line", { x1: L, x2: L, y1: 0, y2: H, stroke: "var(--axis)" });
+  const tip = $("tip");
+  counts.forEach((n, i) => {
+    const y = i * ROW + 4, label = AK[i];
+    const hit = mk("rect", { x: 0, y, width: W, height: ROW, fill: "transparent", class: "hit" });
+    if (n) mk("path", { class: "bar", d: hbarPath(L, y + 4, x(n), ROW - 10, 4) });
+    mk("text", { x: L - 8, y: y + ROW / 2 + 2, "text-anchor": "end" }, label);
+    mk("text", { x: L + x(n) + 6, y: y + ROW / 2 + 2 }, n);
+    hit.addEventListener("mousemove", (e) => { tip.style.display = "block"; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; tip.textContent = label + ": " + n + " prodi"; });
+    hit.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+
+// Batang dengan ujung kanan membulat, pangkal rata di sumbu.
+function hbarPath(x, y, w, h, r) {
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+
+function fillSelect(sel, values) {
+  for (const v of values) sel.append(el("option", v));
+}
+
+async function main() {
+  const [prodi, ring] = await Promise.all([fetch("/api/prodi").then((r) => r.json()), fetch("/api/ringkasan").then((r) => r.json())]);
+  all = prodi;
+  AK = ring.per_akreditasi.map((c) => c.Key);
+  const count = (k) => (ring.per_akreditasi.find((c) => c.Key === k) || { Count: 0 }).Count;
+  $("sumber").textContent = "Data " + ring.tahun_data + ". Sumber: " + ring.sumber;
+  $("s-jumlah").textContent = ring.jumlah_prodi;
+  $("s-unggul").textContent = count("Unggul");
+  $("s-bs").textContent = count("Baik Sekali");
+  $("s-kosong").textContent = count("Tidak ditemukan");
+  fillSelect($("ak"), AK);
+  fillSelect($("kab"), ring.per_kabupaten.map((c) => c.Key).filter((k) => k !== "-").sort());
+
+  ["q", "ak", "kab"].forEach((id) => $(id).addEventListener("input", render));
+  render();
+}
+main().catch((e) => { $("sumber").textContent = "Gagal memuat data: " + e.message; });
+</script>
+</body>
+</html>

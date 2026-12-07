@@ -1,91 +1,181 @@
-# Scraper Berita Kematian Mahasiswa & Penyebabnya (Go, Pemrograman Fungsional)
+# Program Studi dan Akreditasi
 
-Proyek akhir mata kuliah Pemrograman Fungsional. Program mengumpulkan **judul berita publik**
-tentang kematian mahasiswa dari RSS Google News, menyaring yang relevan, lalu
-**mengklasifikasikan penyebabnya** (kecelakaan lalu lintas, tenggelam, kegiatan kampus, dll.)
-dan menampilkan statistik per penyebab, per tahun, dan per sumber berita.
+Aplikasi Go untuk mengumpulkan data agregat program studi dari Portal Data
+Kemdiktisaintek, mencocokkan status akreditasinya dari direktori BAN-PT, dan
+menyajikan hasilnya melalui website lokal.
 
-## Cara menjalankan
+Website berisi tabel program studi, kampus, kabupaten/kota, dan akreditasi;
+filter pencarian; serta grafik sebaran akreditasi. Skor indikator tidak
+ditampilkan di tabel website, tetapi tersedia di CSV dan API.
 
-Prasyarat: Go 1.21+ dan koneksi internet. **Tanpa library eksternal.**
+## Menjalankan
+
+Perlu Go 1.21 atau lebih baru. Koneksi internet diperlukan untuk mengambil
+dataset dan akreditasi; analisis dari `mentah.json` yang sudah ada dapat
+dijalankan offline.
+
+### Scrape data dan buka website
+
+Dari direktori proyek, jalankan:
 
 ```bash
-go run .                          # bawaan: 4 tahun terakhir, 10 kata kunci
-go run . -from 2022 -to 2026      # atur rentang tahun
-go run . -terms "mahasiswa tewas,mahasiswa meninggal kecelakaan"
-go run . -workers 6 -delay 500ms  # lebih cepat (tetap sopan ke server)
-go run . -load hasil/mentah.json  # analisis ulang TANPA internet (cocok untuk demo)
-go test -race ./...               # jalankan semua unit test
+go run . -out hasil-prodi -serve 127.0.0.1:8080
 ```
 
-Keluaran di folder `hasil/`:
+Program mengambil data dari Portal Data Kemdiktisaintek dan direktori BAN-PT,
+menyimpan berkas ke `hasil-prodi/`, kemudian menjalankan server web. Pengambilan
+data dapat memerlukan beberapa menit karena file XLSX berukuran besar dan
+permintaan diberi jeda.
 
-| File | Isi |
+Buka `http://127.0.0.1:8080` di browser. Server berjalan selama proses program
+aktif; tekan `Ctrl+C` di terminal untuk menghentikannya.
+
+### Jalankan dari data tersimpan (offline)
+
+Setelah scraping menghasilkan `mentah.json`, analisis dan website dapat
+dijalankan tanpa koneksi internet:
+
+```bash
+go run . -load hasil-prodi/mentah.json -out hasil-prodi -serve 127.0.0.1:8080
+```
+
+Mode ini memakai data tersimpan, lalu membuat ulang `prodi.csv` dan
+`ringkasan.json`.
+
+### Perbarui akreditasi saja
+
+Untuk memakai data prodi lama tetapi mengambil akreditasi terbaru dari BAN-PT:
+
+```bash
+go run . -load hasil-prodi/mentah.json -akreditasi -out hasil-prodi
+```
+
+Mode ini memerlukan internet. Hasil `mentah.json` terbaru ditulis ke folder
+`-out`; gunakan folder yang sama dengan lokasi data lama jika ingin memperbarui
+berkas tersebut.
+
+### Perintah lain
+
+```bash
+# Bantuan dan daftar semua flag
+go run . -h
+
+# Ubah cakupan; kata kunci prodi dipisahkan dengan koma
+go run . -prov "Jawa Tengah" -jenjang S1 -prodi "informatika,sistem informasi"
+
+# Ambil semua provinsi, jenjang, dan nama prodi
+go run . -prov "" -jenjang "" -prodi "" -out hasil-semua
+
+# Build executable lalu jalankan
+go build -o mahasiswa .
+./mahasiswa -load hasil-prodi/mentah.json -out hasil-prodi -serve 127.0.0.1:8080
+
+# Entry point alternatif
+go run ./cmd/mahasiswa -h
+
+# Jalankan pengujian
+go test ./...
+go test -race ./...
+```
+
+`-serve` memulai website setelah pengambilan/analisis selesai. Gunakan alamat
+loopback seperti `127.0.0.1:8080` untuk pemakaian lokal.
+
+### Opsi
+
+| Flag | Default | Keterangan |
+|---|---|---|
+| `-prov` | `Jawa Timur` | Filter provinsi; kosong berarti semua provinsi. |
+| `-jenjang` | `S1` | Filter jenjang; kosong berarti semua jenjang. |
+| `-prodi` | `informatika,sistem informasi,ilmu komputer` | Kata kunci nama prodi, dipisahkan koma; pencocokan sebagian dan tidak peka huruf besar/kecil. |
+| `-workers` | `4` | Jumlah worker untuk memproses dataset secara paralel. |
+| `-retry` | `3` | Jumlah percobaan permintaan jaringan. |
+| `-delay` | `700ms` | Jeda minimum antar-permintaan; nilai di bawah 700ms ditolak. |
+| `-timeout` | `20s` | Timeout HTTP; klien memakai minimum 10 menit untuk mendukung unduhan XLSX besar. |
+| `-out` | `hasil` | Folder keluaran. |
+| `-load` | — | Baca `mentah.json` yang sudah ada, tanpa mengambil ulang dataset PDDikti. |
+| `-akreditasi` | `false` | Bersama `-load`, ambil ulang akreditasi BAN-PT. |
+| `-serve` | — | Alamat server web, misalnya `127.0.0.1:8080`; kosong berarti tidak menjalankan server. |
+| `-base` | `https://data.kemdiktisaintek.go.id` | URL dasar Portal Data Kemdiktisaintek. |
+| `-banpt` | URL direktori BAN-PT | URL sumber data akreditasi. |
+
+### Berkas dan API
+
+Folder `-out` berisi:
+
+| Berkas | Isi |
 |---|---|
-| `mentah.json` | semua berita hasil scraping (sebelum disaring) |
-| `kematian_mahasiswa.csv` | berita relevan + penyebab (bisa dibuka di Excel) |
-| `ringkasan.json` | statistik per penyebab / tahun / sumber |
+| `mentah.json` | Data prodi hasil pengambilan sebelum skor dihitung. Dibuat saat scraping atau pembaruan akreditasi. |
+| `prodi.csv` | Peringkat, predikat skor, skor, akreditasi, serta jumlah mahasiswa dan dosen. |
+| `ringkasan.json` | Jumlah prodi dan distribusi akreditasi, predikat skor, kelompok perguruan tinggi, dan kabupaten/kota. |
 
-## Alur program
+Selain halaman utama `/`, server menyediakan:
 
-```
-kata kunci x tahun ──► URL RSS ──► fetch paralel (retry + rate-limit + log)
-      ──► parse RSS ──► hapus duplikat ──► saring relevan ──► klasifikasi penyebab
-      ──► statistik ──► laporan (layar, CSV, JSON)
-```
-
-## Pemetaan ke 10 materi
-
-| Materi | Di mana dalam kode |
+| Endpoint | Isi |
 |---|---|
-| **First-Class Function** | `type Fetcher func(...)`, `Rule.Match` (fungsi disimpan dalam struct/slice), `DefaultRules` |
-| **Higher Order Function** | `Map`, `Filter`, `Reduce`, `Pipe`, `Chain`, `WithRetry`, `ParallelMap` (`fp.go`, `scraper.go`) |
-| **Fungsi Anonim & Closure** | `keywordMatcher` (`classify.go`), `WithRateLimit` yang menangkap `mu` & `nextSlot` (`scraper.go`) |
-| **Fungsi Murni & Side Effect** | `classify.go` & `BuildReport`/`RenderReport` murni; I/O dipisah di `main.go` dan `Write*`/`ReadArticles` |
-| **Rekursi** | `Retry` (exponential backoff), `Chain` (menyusun middleware), `YearRange` |
-| **Immutability** | `Article.WithCategory` mengembalikan salinan; `SortedBy`/`take` menyalin slice; ada test yang memastikan input tidak berubah |
-| **Transformasi Data** | `Analyze` = `Pipe(dedupe, onlyRelevant, Categorize, newestFirst)`; `CountBy`, `UniqueBy` |
-| **Error Handling Fungsional** | `Result[T]`, `Try`, `Then` — pengambilan + parsing dirangkai tanpa `if err != nil` berlapis |
-| **Functional Concurrency** | `ParallelMap`: worker pool generik, tiap goroutine hanya menulis ke slot hasilnya sendiri |
-| **Desain Pola Fungsional** | Decorator/middleware pada `Fetcher`, pipeline `Pipe`, "pure core, impure shell" |
+| `GET /api/prodi` | Daftar prodi lengkap, termasuk indikator dan skor. |
+| `GET /api/ringkasan` | Ringkasan jumlah prodi dan distribusi data. |
 
-## Struktur file
+Contoh mengambil ringkasan saat server berjalan:
 
-```
-main.go        CLI, flag, orkestrasi (efek samping dikendalikan di sini)
-fp.go          perkakas fungsional generik: Result, Map/Filter/Reduce, Pipe, Retry, ParallelMap
-model.go       tipe Article & Category
-scraper.go     Fetcher + middleware, pembuat URL, parser RSS, ScrapeAll
-classify.go    penyaring relevansi & aturan klasifikasi penyebab (murni)
-report.go      statistik, render laporan, tulis CSV/JSON
-*_test.go      unit test + uji end-to-end dengan server HTTP lokal
+```bash
+curl http://127.0.0.1:8080/api/ringkasan
 ```
 
-## Cara menambah / mengubah kategori penyebab
+## Cara kerja pengambilan data
 
-Aturan hanyalah data di `DefaultRules` (`classify.go`). **Urutan penting: aturan pertama yang cocok menang.**
-Tambahkan satu baris, misalnya:
+1. Program mengambil data akreditasi dari direktori prodi BAN-PT dan memilih SK
+   dengan tahun terbaru untuk setiap kombinasi kampus, nama prodi, dan jenjang.
+2. Program menelusuri katalog dataset Portal Data Kemdiktisaintek, mencari
+   dataset program studi, mahasiswa terdaftar, dosen, mahasiswa baru, dan lulusan,
+   lalu mengunduh XLSX-nya.
+3. Baris XLSX dijumlahkan per prodi. Kunci pencocokan internal mencakup kode PT,
+   kode prodi, dan nama prodi karena kode prodi saja tidak unik antar-kampus.
+4. Data dibatasi menurut flag cakupan, dicocokkan dengan akreditasi, dinilai,
+   diringkas, lalu ditulis ke berkas keluaran dan (jika `-serve` dipakai)
+   disajikan di website.
 
-```go
-{CatBaru, keywordMatcher("kata1", "kata2", " katautuh ")},
+Pengambilan data memakai retry, pembatasan laju permintaan, User-Agent yang
+menjelaskan aplikasi, dan dukungan pembatalan melalui Ctrl+C. Jangan menurunkan
+`-delay` di bawah batas minimum.
+
+## Skor dan batasan data
+
+Skor CSV/API adalah skor komposit 0–100 dari tiga indikator: rasio mahasiswa
+terdaftar terhadap dosen tetap, persentase dosen tidak tetap, dan jumlah dosen
+tetap. Bobot dan kurvanya didefinisikan di
+`internal/analysis/indicators.go`. Predikat skor
+(Unggul, Baik Sekali, Baik, atau Kurang) hanya ringkasan indikator tersebut;
+**bukan status atau keputusan akreditasi resmi**. Status akreditasi yang
+ditampilkan pada website berasal dari direktori BAN-PT.
+
+Jumlah mahasiswa bersumber dari data mahasiswa terdaftar, bukan mahasiswa aktif.
+Dosen tetap dipakai sebagai pendekatan jumlah dosen program studi; data dosen
+homebase dan kesesuaian bidang keahlian tidak tersedia dalam dataset yang
+digunakan. Karena itu skor merupakan indikator administratif, bukan penilaian
+mutu pembelajaran. Jika data indikator tidak valid atau tidak tersedia, prodi
+tetap ditampilkan dan ditandai memiliki data tidak lengkap.
+
+Data sumber berupa agregat institusi/program studi, bukan data perorangan.
+Program tidak mencoba melewati CAPTCHA atau login. Akreditasi yang tidak dapat
+dicocokkan berdasarkan nama kampus, nama prodi, dan jenjang ditampilkan sebagai
+"Tidak ditemukan"; nama tidak ditebak atau dicocokkan secara fuzzy.
+
+## Struktur utama
+
+```text
+cmd/mahasiswa/       Entry point alternatif untuk menjalankan CLI
+internal/
+  app/               Flag, orkestrasi proses, dan mode offline/online
+  analysis/          Filter cakupan, indikator, skor, dan peringkat
+  fp/                Helper generik: Result, Map, Filter, Reduce, dan lainnya
+  model/             Tipe Prodi dan skor
+  report/            Ringkasan serta baca/tulis JSON dan CSV
+  scraper/           Pengambilan HTTP, katalog, dataset, BAN-PT, dan XLSX
+  web/               Handler HTTP dan index.html yang di-embed
+main.go              Entry point agar `go run .` tetap tersedia
 ```
 
-Spasi di kiri/kanan (`" bus "`) berarti harus kata utuh; tanpa spasi berarti potongan kata cocok
-(`"tabrak"` cocok dengan *ditabrak*, *tabrakan*). Setelah mengubah aturan, jalankan ulang dengan
-`-load hasil/mentah.json` agar tidak perlu scraping lagi.
-
-## Keterbatasan (penting untuk bagian "Pembahasan" laporan)
-
-- **Klasifikasi berbasis kata kunci pada judul berita**, bukan isi artikel — hasilnya estimasi.
-  Judul yang tidak menyebut penyebab masuk ke "Belum diketahui / lainnya".
-- Ini **bukan statistik resmi**: hanya kasus yang diberitakan media dan terjaring kata kunci.
-  Satu kejadian bisa diberitakan banyak media dengan judul berbeda (duplikat hanya dibuang jika
-  judulnya sama persis setelah dinormalisasi).
-- Google News membatasi ±100 item per feed; karena itu pencarian dipecah per kata kunci × tahun.
-  Jika hasil sedikit, tambah kata kunci lewat `-terms`.
-- Kadang ada *false positive* (mis. mahasiswa sebagai pelaku, bukan korban). Periksa kolom `judul`
-  di CSV; tampilan layar juga menampilkan contoh berita terbaru untuk pengecekan cepat.
-- Program **tidak mengekstrak nama korban**; yang disimpan hanya judul berita publik, sumber,
-  tanggal, dan tautan. Gunakan data ini untuk analisis agregat, bukan untuk menyorot individu.
-- Program memakai jeda antar-permintaan (`-delay`) dan `User-Agent` yang jelas. Jangan menurunkan
-  jeda terlalu rendah agar tidak diblokir.
+Setiap folder `internal/` adalah package Go terpisah. Untuk menjalankan aplikasi,
+gunakan `go run .` atau `go run ./cmd/mahasiswa`.
+File pengujian (`*_test.go`) berada di folder package yang diuji.
