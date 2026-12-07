@@ -170,6 +170,41 @@ Program tidak mencoba melewati CAPTCHA atau login. Akreditasi yang tidak dapat
 dicocokkan berdasarkan nama kampus, nama prodi, dan jenjang ditampilkan sebagai
 "Tidak ditemukan"; nama tidak ditebak atau dicocokkan secara fuzzy.
 
+## Materi Pemrograman Fungsional yang digunakan
+
+Topik pada `materi.jpg` diterapkan di beberapa package berikut:
+
+| Materi | Penerapan dalam proyek | File dan baris |
+|---|---|---|
+| First-class function | Fungsi menjadi nilai melalui tipe `Fetcher`/`Middleware`, serta field fungsi `Measure`/`Scale`. | `internal/scraper/fetcher.go:15-25`; `internal/analysis/indicators.go:27-54` |
+| Higher-order function | `Map`, `Filter`, `Reduce`, dan `Pipe` menerima fungsi; `Analyze` menghasilkan fungsi pipeline. | `internal/fp/fp.go:65-88,159-163`; `internal/analysis/score.go:92-99` |
+| Fungsi anonim dan closure | `ScoreProdi` dan `InScope` mengembalikan fungsi yang menangkap konfigurasi; middleware menangkap pengaturan retry, jeda, dan logging. | `internal/analysis/score.go:15-57,67-75`; `internal/scraper/fetcher.go:53-105` |
+| Fungsi murni dan side effect | Analisis skor/pipeline tidak melakukan I/O. HTTP dan penulisan data dilakukan di lapisan scraper, app, dan report. | Analisis: `internal/analysis/score.go:15-99`; HTTP: `internal/scraper/fetcher.go:28-50`; orkestrasi/simpan data: `internal/app/app.go:180-220`, `internal/report/report.go:109-117` |
+| Rekursi | Pengambilan halaman katalog dan retry berhenti pada kondisi dasar lalu memanggil dirinya untuk langkah berikutnya. | `internal/scraper/catalog.go:18-34`; `internal/fp/fp.go:173-191` |
+| Immutability | `Map`, `Filter`, dan `SortedBy` membentuk slice baru; penilaian menghasilkan salinan prodi dengan skor. Ini pola pada transformasi tersebut, bukan larangan mutasi di seluruh aplikasi. | `internal/fp/fp.go:65-80,129-133`; `internal/analysis/score.go:15-57,79-89` |
+| Transformasi data (Map, Filter, Reduce) | Helper dipakai untuk mengubah/memilih data, menghitung skor, dan membentuk ringkasan. | `internal/fp/fp.go:65-88`; `internal/analysis/score.go:22-42`; `internal/report/report.go:36-60` |
+| Error handling fungsional | `Result[T]`, `Try`, dan `Then` membungkus hasil serta meneruskan error di alur pengumpulan dataset. | `internal/fp/fp.go:23-57`; `internal/scraper/dataset.go:140-166` |
+| Functional concurrency | `ParallelMap` memakai worker pool dan mempertahankan urutan hasil ketika mengolah dataset. | `internal/fp/fp.go:200-223`; `internal/scraper/dataset.go:136-148` |
+| Desain pola fungsional | `Analyze` merangkai deduplikasi, filter, skor, dan peringkat; fetcher memakai middleware yang dapat dirangkai. | `internal/analysis/score.go:91-99`; `internal/scraper/fetcher.go:20-25,53-105` |
+
+### Perintah untuk mencoba
+
+Jalankan pengujian package yang paling banyak berisi contoh materi:
+
+```bash
+go test ./internal/fp ./internal/analysis ./internal/scraper
+```
+
+Jalankan alur pengambilan data dengan cakupan semua provinsi, jenjang, dan
+program studi:
+
+```bash
+go run . -prov "" -jenjang "" -prodi "" -out hasil-semua
+```
+
+Flag tersebut menunjukkan pemakaian pipeline aplikasi; materi fungsionalnya
+diterapkan di implementasi package, bukan sebagai flag terpisah.
+
 ## Struktur utama
 
 ```text
