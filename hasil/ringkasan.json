@@ -1,90 +1,63 @@
 {
-  "total": 1102,
+  "total": 62,
   "per_penyebab": [
     {
       "penyebab": "Belum diketahui / lainnya",
-      "jumlah": 351,
-      "persen": 31.851179673321234
+      "jumlah": 30,
+      "persen": 48.38709677419355
     },
     {
-      "penyebab": "Dugaan bunuh diri",
-      "jumlah": 221,
-      "persen": 20.054446460980035
+      "penyebab": "Luapan Sungai \u0026 Tanggul Jebol",
+      "jumlah": 16,
+      "persen": 25.806451612903224
     },
     {
-      "penyebab": "Kecelakaan lalu lintas",
-      "jumlah": 217,
-      "persen": 19.691470054446462
+      "penyebab": "Banjir Bandang \u0026 Longsor",
+      "jumlah": 10,
+      "persen": 16.129032258064516
     },
     {
-      "penyebab": "Tenggelam / hanyut",
-      "jumlah": 98,
-      "persen": 8.892921960072595
+      "penyebab": "Curah Hujan Tinggi \u0026 Drainase",
+      "jumlah": 3,
+      "persen": 4.838709677419355
     },
     {
-      "penyebab": "Kegiatan kampus (diksar, ospek, KKN, UKM)",
-      "jumlah": 75,
-      "persen": 6.805807622504537
+      "penyebab": "Evakuasi, Korban \u0026 Infrastruktur",
+      "jumlah": 2,
+      "persen": 3.225806451612903
     },
     {
-      "penyebab": "Kekerasan / penganiayaan",
-      "jumlah": 69,
-      "persen": 6.261343012704174
-    },
-    {
-      "penyebab": "Alam (pendakian, longsor, banjir, dll.)",
-      "jumlah": 29,
-      "persen": 2.6315789473684212
-    },
-    {
-      "penyebab": "Kebakaran, keracunan, listrik \u0026 kecelakaan lain",
-      "jumlah": 22,
-      "persen": 1.9963702359346642
-    },
-    {
-      "penyebab": "Sakit / masalah kesehatan",
-      "jumlah": 20,
-      "persen": 1.8148820326678765
+      "penyebab": "Banjir Rob / Pesisir Selatan",
+      "jumlah": 1,
+      "persen": 1.6129032258064515
     }
   ],
   "per_tahun": [
     {
-      "Key": 2023,
-      "Count": 264
-    },
-    {
-      "Key": 2024,
-      "Count": 228
-    },
-    {
-      "Key": 2025,
-      "Count": 246
-    },
-    {
       "Key": 2026,
-      "Count": 364
+      "Count": 62
     }
   ],
   "sumber_teratas": [
     {
-      "Key": "detikcom",
-      "Count": 260
-    },
-    {
-      "Key": "detikNews",
-      "Count": 122
+      "Key": "RRI.co.id",
+      "Count": 14
     },
     {
       "Key": "Kompas.com",
-      "Count": 85
+      "Count": 8
     },
     {
-      "Key": "CNN Indonesia",
-      "Count": 46
+      "Key": "detikcom",
+      "Count": 5
     },
     {
-      "Key": "kumparan",
-      "Count": 34
+      "Key": "detikNews",
+      "Count": 3
+    },
+    {
+      "Key": "iNews.ID",
+      "Count": 2
     }
   ]
 }

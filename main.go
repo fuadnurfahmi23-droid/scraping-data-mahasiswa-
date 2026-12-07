@@ -1,12 +1,3 @@
-// Program: Scraper Berita Kematian Mahasiswa & Penyebabnya
-// Proyek akhir — Pemrograman Fungsional dengan Go.
-//
-// Alur (pipeline):
-//
-//	kueri -> URL RSS -> [fetch paralel + retry + rate-limit] -> parse RSS
-//	      -> dedupe -> saring relevan -> klasifikasi penyebab -> statistik -> laporan
-//
-// Efek samping (jaringan, file, cetak layar) hanya ada di main.go & report.go (Write*).
 package main
 
 import (
@@ -18,6 +9,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 )
@@ -42,6 +34,7 @@ var defaultTerms = []string{
 }
 
 type Config struct {
+	Topic    string
 	From, To int
 	Terms    []string
 	Workers  int
@@ -61,9 +54,10 @@ func parseFlags(args []string) (Config, error) {
 		terms string
 	)
 	fs := flag.NewFlagSet("scraper", flag.ContinueOnError)
+	fs.StringVar(&cfg.Topic, "topic", "mahasiswa", "topik scraping: mahasiswa | banjir-jember")
 	fs.IntVar(&cfg.From, "from", now-3, "tahun awal pencarian")
 	fs.IntVar(&cfg.To, "to", now, "tahun akhir pencarian")
-	fs.StringVar(&terms, "terms", "", "kata kunci dipisah koma (kosong = bawaan)")
+	fs.StringVar(&terms, "terms", "", "kata kunci dipisah koma (kosong = bawaan topik)")
 	fs.IntVar(&cfg.Workers, "workers", 4, "jumlah goroutine pekerja")
 	fs.IntVar(&cfg.Retries, "retry", 3, "jumlah percobaan per permintaan")
 	fs.DurationVar(&cfg.Delay, "delay", 700*time.Millisecond, "jeda minimal antar permintaan")
@@ -78,7 +72,13 @@ func parseFlags(args []string) (Config, error) {
 	if cfg.From > cfg.To {
 		return cfg, fmt.Errorf("-from (%d) tidak boleh lebih besar dari -to (%d)", cfg.From, cfg.To)
 	}
-	cfg.Terms = defaultTerms
+
+	strategy, err := ResolveTopic(cfg.Topic).Unwrap()
+	if err != nil {
+		return cfg, err
+	}
+
+	cfg.Terms = strategy.DefaultTerms
 	if strings.TrimSpace(terms) != "" {
 		cfg.Terms = Filter(Map(strings.Split(terms, ","), strings.TrimSpace),
 			func(s string) bool { return s != "" })
@@ -103,27 +103,36 @@ func main() {
 
 // run adalah "cangkang" yang kotor: di sinilah efek samping dikendalikan.
 func run(cfg Config) error {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-
-	// 1) Ambil data mentah (jaringan ATAU file).
-	raw, err := collect(ctx, cfg)
+	strategy, err := ResolveTopic(cfg.Topic).Unwrap()
 	if err != nil {
 		return err
 	}
 
-	// 2) Inti yang MURNI: analisis & statistik.
-	articles := Analyze(DefaultRules)(raw)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+
+	// 1) Ambil data mentah (jaringan ATAU file).
+	raw, err := collect(ctx, cfg, strategy)
+	if err != nil {
+		return err
+	}
+
+	// 2) Inti yang MURNI: analisis & statistik sesuai topik.
+	articles := AnalyzeTopic(strategy)(raw)
 	report := BuildReport(articles)
 
 	// 3) Tampilkan & simpan.
 	fmt.Println(RenderReport(report, take(articles, cfg.Show)))
 
+	if strategy.Name == "banjir-jember" {
+		printDistrictSummary(SummarizeJemberDistricts(articles))
+	}
+
 	files := []struct {
 		name  string
 		write func(string) error
 	}{
-		{"kematian_mahasiswa.csv", func(p string) error { return WriteCSV(p, articles) }},
+		{strategy.CSVFile, func(p string) error { return WriteCSV(p, articles) }},
 		{"ringkasan.json", func(p string) error { return WriteJSON(p, report) }},
 	}
 	for _, f := range files {
@@ -136,8 +145,24 @@ func run(cfg Config) error {
 	return nil
 }
 
+func printDistrictSummary(counts map[string]int) {
+	if len(counts) == 0 {
+		return
+	}
+	fmt.Println("Sebaran berita banjir per kecamatan di Kabupaten Jember:")
+	keys := make([]string, 0, len(counts))
+	for k := range counts {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		fmt.Printf("  - %-15s : %d berita\n", strings.ToUpper(k[:1])+k[1:], counts[k])
+	}
+	fmt.Println()
+}
+
 // collect memilih sumber data: file lokal (-load) atau scraping online.
-func collect(ctx context.Context, cfg Config) ([]Article, error) {
+func collect(ctx context.Context, cfg Config, strategy TopicStrategy) ([]Article, error) {
 	if cfg.LoadPath != "" {
 		fmt.Println("Mode offline: membaca", cfg.LoadPath)
 		return ReadArticles(cfg.LoadPath).Unwrap()
@@ -146,11 +171,9 @@ func collect(ctx context.Context, cfg Config) ([]Article, error) {
 	queries := BuildQueries(cfg.Terms, YearRange(cfg.From, cfg.To))
 	urls := Map(queries, func(q Query) string { return FeedURL(cfg.BaseURL, q) })
 
-	fmt.Printf("Scraping %d kueri (%d kata kunci x tahun %d–%d), %d worker...\n",
-		len(urls), len(cfg.Terms), cfg.From, cfg.To, cfg.Workers)
+	fmt.Printf("Scraping [%s] %d kueri (%d kata kunci x tahun %d–%d), %d worker...\n",
+		strategy.Name, len(urls), len(cfg.Terms), cfg.From, cfg.To, cfg.Workers)
 
-	// Susun fetcher dari fungsi dasar + middleware. Urutan: logging (terluar)
-	// -> retry -> rate-limit -> HTTP (terdalam).
 	fetch := Chain(
 		HTTPFetcher(&http.Client{Timeout: cfg.Timeout}, userAgent),
 		WithLogging(func(format string, args ...any) { fmt.Printf(format+"\n", args...) }),
@@ -168,8 +191,7 @@ func collect(ctx context.Context, cfg Config) ([]Article, error) {
 		return nil, errors.New("tidak ada berita yang diperoleh")
 	}
 
-	// Simpan data mentah supaya bisa dianalisis ulang tanpa internet: go run . -load hasil/mentah.json
-	rawPath := filepath.Join(cfg.OutDir, "mentah.json")
+	rawPath := filepath.Join(cfg.OutDir, strategy.RawFile)
 	if err := WriteJSON(rawPath, summary.Articles); err != nil {
 		return nil, fmt.Errorf("gagal menyimpan %s: %w", rawPath, err)
 	}

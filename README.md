@@ -1,9 +1,9 @@
-# Scraper Berita Kematian Mahasiswa & Penyebabnya (Go, Pemrograman Fungsional)
+# Scraper Berita Kematian Mahasiswa & Banjir Kabupaten Jember (Go, Pemrograman Fungsional)
 
 Proyek akhir mata kuliah Pemrograman Fungsional. Program mengumpulkan **judul berita publik**
-tentang kematian mahasiswa dari RSS Google News, menyaring yang relevan, lalu
-**mengklasifikasikan penyebabnya** (kecelakaan lalu lintas, tenggelam, kegiatan kampus, dll.)
-dan menampilkan statistik per penyebab, per tahun, dan per sumber berita.
+dari RSS Google News untuk dua topik analisis — **kematian mahasiswa** (bawaan) dan **kejadian banjir di Kabupaten Jember** —
+menyaring berita yang relevan, **mengklasifikasikan penyebab/dampaknya**, serta menampilkan statistik
+per kategori, per tahun, per sumber berita, dan sebaran wilayah kecamatan (khusus topik banjir Jember).
 
 ## Cara menjalankan
 
@@ -16,6 +16,11 @@ go run . -terms "mahasiswa tewas,mahasiswa meninggal kecelakaan"
 go run . -workers 6 -delay 500ms  # lebih cepat (tetap sopan ke server)
 go run . -load hasil/mentah.json  # analisis ulang TANPA internet (cocok untuk demo)
 go test -race ./...               # jalankan semua unit test
+
+go run . -topic banjir-jember                                      # scraping banjir Jember (4 tahun terakhir)
+go run . -topic banjir-jember -from 2022 -to 2026                  # atur rentang tahun
+go run . -topic banjir-jember -terms "banjir jember,banjir panti"  # kata kunci kustom
+go run . -topic banjir-jember -load hasil/mentah_banjir_jember.json # analisis ulang TANPA internet
 ```
 
 Keluaran di folder `hasil/`:
@@ -32,6 +37,11 @@ Keluaran di folder `hasil/`:
 kata kunci x tahun ──► URL RSS ──► fetch paralel (retry + rate-limit + log)
       ──► parse RSS ──► hapus duplikat ──► saring relevan ──► klasifikasi penyebab
       ──► statistik ──► laporan (layar, CSV, JSON)
+
+Alur scraping banjir
+pilih topik (-topic) ──► kata kunci x tahun ──► URL RSS ──► fetch paralel (retry + rate-limit + log)
+      ──► parse RSS ──► hapus duplikat ──► saring relevan ──► klasifikasi kategori
+      ──► statistik (+ sebaran kecamatan Jember) ──► laporan (layar, CSV, JSON)
 ```
 
 ## Pemetaan ke 10 materi
@@ -52,19 +62,20 @@ kata kunci x tahun ──► URL RSS ──► fetch paralel (retry + rate-limit
 ## Struktur file
 
 ```
-main.go        CLI, flag, orkestrasi (efek samping dikendalikan di sini)
-fp.go          perkakas fungsional generik: Result, Map/Filter/Reduce, Pipe, Retry, ParallelMap
-model.go       tipe Article & Category
-scraper.go     Fetcher + middleware, pembuat URL, parser RSS, ScrapeAll
-classify.go    penyaring relevansi & aturan klasifikasi penyebab (murni)
-report.go      statistik, render laporan, tulis CSV/JSON
-*_test.go      unit test + uji end-to-end dengan server HTTP lokal
+main.go           CLI, flag (-topic, dll.), orkestrasi (efek samping dikendalikan di sini)
+fp.go             perkakas fungsional generik: Result, Map/Filter/Reduce, Pipe, Retry, ParallelMap
+model.go          tipe Article & Category
+scraper.go        Fetcher + middleware, pembuat URL, parser RSS, ScrapeAll
+classify.go       penyaring relevansi & aturan klasifikasi penyebab kematian mahasiswa (murni)
+banjir_jember.go  strategi topik, filter wilayah, aturan klasifikasi, & agregasi kecamatan banjir Jember (murni)
+report.go         statistik, render laporan, tulis CSV/JSON
+*_test.go         unit test + uji end-to-end dengan server HTTP lokal
 ```
 
 ## Cara menambah / mengubah kategori penyebab
 
-Aturan hanyalah data di `DefaultRules` (`classify.go`). **Urutan penting: aturan pertama yang cocok menang.**
-Tambahkan satu baris, misalnya:
+Aturan hanyalah data di DefaultRules (classify.go) untuk topik mahasiswa, atau JemberRules (banjir_jember.go) 
+untuk topik banjir Jember. Urutan penting: aturan pertama yang cocok menang. Tambahkan satu baris, misalnya:
 
 ```go
 {CatBaru, keywordMatcher("kata1", "kata2", " katautuh ")},
@@ -72,7 +83,7 @@ Tambahkan satu baris, misalnya:
 
 Spasi di kiri/kanan (`" bus "`) berarti harus kata utuh; tanpa spasi berarti potongan kata cocok
 (`"tabrak"` cocok dengan *ditabrak*, *tabrakan*). Setelah mengubah aturan, jalankan ulang dengan
-`-load hasil/mentah.json` agar tidak perlu scraping lagi.
+`-load hasil/mentah.json` atau `-topic banjir-jember -load hasil/mentah_banjir_jember.json` agar tidak perlu scraping lagi.
 
 ## Keterbatasan (penting untuk bagian "Pembahasan" laporan)
 
@@ -89,3 +100,4 @@ Spasi di kiri/kanan (`" bus "`) berarti harus kata utuh; tanpa spasi berarti pot
   tanggal, dan tautan. Gunakan data ini untuk analisis agregat, bukan untuk menyorot individu.
 - Program memakai jeda antar-permintaan (`-delay`) dan `User-Agent` yang jelas. Jangan menurunkan
   jeda terlalu rendah agar tidak diblokir.
+
