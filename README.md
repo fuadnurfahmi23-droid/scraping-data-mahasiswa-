@@ -8,6 +8,43 @@ Website berisi tabel program studi, kampus, kabupaten/kota, dan akreditasi;
 filter pencarian; serta grafik sebaran akreditasi. Skor indikator tidak
 ditampilkan di tabel website, tetapi tersedia di CSV dan API.
 
+## Mulai dari nol
+
+1. Pasang [Go](https://go.dev/dl/) 1.21 atau lebih baru dan Git, lalu cek:
+
+   ```bash
+   go version
+   git --version
+   ```
+
+2. Clone repo dan masuk ke foldernya:
+
+   ```bash
+   git clone https://github.com/fuadnurfahmi23-droid/scraping-data-mahasiswa-.git
+   cd scraping-data-mahasiswa-
+   ```
+
+3. (Opsional) Pastikan semua pengujian lulus:
+
+   ```bash
+   go test ./...
+   ```
+
+4. Jalankan website memakai data yang sudah ada di repo (tidak perlu internet):
+
+   ```bash
+   go run . -load hasil-prodi/mentah.json -prov "" -jenjang "" -prodi "" -out hasil-prodi -serve 127.0.0.1:8080
+   ```
+
+   `-prov "" -jenjang "" -prodi ""` wajib di sini: tanpa itu filter bawaan
+   (Jawa Timur, S1, informatika) ikut dipakai dan tabel bisa kosong.
+
+5. Buka `http://127.0.0.1:8080` di browser. Tekan `Ctrl+C` di terminal untuk
+   berhenti.
+
+Untuk mengambil data terbaru dari internet, lihat
+[Scrape data dan buka website](#scrape-data-dan-buka-website).
+
 ## Menjalankan
 
 Perlu Go 1.21 atau lebih baru. Koneksi internet diperlukan untuk mengambil
@@ -44,11 +81,12 @@ Setelah scraping menghasilkan `mentah.json`, analisis dan website dapat
 dijalankan tanpa koneksi internet:
 
 ```bash
-go run . -load hasil-prodi/mentah.json -out hasil-prodi -serve 127.0.0.1:8080
+go run . -load hasil-prodi/mentah.json -prov "" -jenjang "" -prodi "" -out hasil-prodi -serve 127.0.0.1:8080
 ```
 
 Mode ini memakai data tersimpan, lalu membuat ulang `prodi.csv` dan
-`ringkasan.json`.
+`ringkasan.json`. Filter cakupan tetap berlaku pada data yang dimuat, jadi
+kosongkan `-prov`, `-jenjang`, dan `-prodi` jika ingin menampilkan semuanya.
 
 ### Perbarui akreditasi saja
 
@@ -76,7 +114,7 @@ go run . -prov "" -jenjang "" -prodi "" -out hasil-semua
 
 # Build executable lalu jalankan
 go build -o mahasiswa .
-./mahasiswa -load hasil-prodi/mentah.json -out hasil-prodi -serve 127.0.0.1:8080
+./mahasiswa -load hasil-prodi/mentah.json -prov "" -jenjang "" -prodi "" -out hasil-prodi -serve 127.0.0.1:8080
 
 # Entry point alternatif
 go run ./cmd/mahasiswa -h
